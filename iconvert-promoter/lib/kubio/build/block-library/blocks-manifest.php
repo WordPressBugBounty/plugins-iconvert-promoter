@@ -15,17 +15,17 @@ return array(
 		),
 		'rel' => 'button/index.php'
 	),
-	'divider' => array(
-		'classes' => array(
-			'DividerBlock'
-		),
-		'rel' => 'divider/index.php'
-	),
 	'column' => array(
 		'classes' => array(
 			'ColumnBlock'
 		),
 		'rel' => 'column/index.php'
+	),
+	'divider' => array(
+		'classes' => array(
+			'DividerBlock'
+		),
+		'rel' => 'divider/index.php'
 	),
 	'heading' => array(
 		'classes' => array(
@@ -45,17 +45,24 @@ return array(
 		),
 		'rel' => 'image/index.php'
 	),
+	'link' => array(
+		'classes' => array(
+			'LinkBlock'
+		),
+		'rel' => 'link/index.php'
+	),
 	'link-group' => array(
 		'classes' => array(
 			'LinkGroupBlock'
 		),
 		'rel' => 'link-group/index.php'
 	),
-	'link' => array(
+	'social-icons' => array(
 		'classes' => array(
-			'LinkBlock'
+			'SocialIconsBlock',
+			'SocialIconBlock'
 		),
-		'rel' => 'link/index.php'
+		'rel' => 'social-icons/index.php'
 	),
 	'row' => array(
 		'classes' => array(
@@ -69,30 +76,17 @@ return array(
 		),
 		'rel' => 'shortcode/index.php'
 	),
-	'social-icons' => array(
-		'classes' => array(
-			'SocialIconsBlock',
-			'SocialIconBlock'
-		),
-		'rel' => 'social-icons/index.php'
-	),
-	'text' => array(
-		'classes' => array(
-			'TextBlock'
-		),
-		'rel' => 'text/index.php'
-	),
 	'spacer' => array(
 		'classes' => array(
 			'SpacerBlock'
 		),
 		'rel' => 'spacer/index.php'
 	),
-	'icon-list-item' => array(
+	'text' => array(
 		'classes' => array(
-			'IconListItemBlock'
+			'TextBlock'
 		),
-		'rel' => 'icon-list/blocks/icon-list-item/index.php'
+		'rel' => 'text/index.php'
 	),
 	'icon-list' => array(
 		'classes' => array(
@@ -105,5 +99,11 @@ return array(
 			'VideoBlock'
 		),
 		'rel' => 'video/index.php'
+	),
+	'icon-list-item' => array(
+		'classes' => array(
+			'IconListItemBlock'
+		),
+		'rel' => 'icon-list/blocks/icon-list-item/index.php'
 	)
 );
