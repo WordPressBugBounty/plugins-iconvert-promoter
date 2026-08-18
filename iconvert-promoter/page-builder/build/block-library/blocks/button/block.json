@@ -1,7 +1,8 @@
 {
 	"name": "cspromo/buttonextended",
 	"category": "kubio-basic",
-	"parent": ["cspromo/buttongroupextended"],
+	"title": "Button",
+	"parent": [ "cspromo/buttongroupextended" ],
 	"attributes": {
 		"buttonType": {
 			"type": "string",
@@ -9,14 +10,14 @@
 		},
 		"buttonTracking": {
 			"type": "boolean",
-			"default":true
+			"default": true
 		},
-		"coupon":{
+		"coupon": {
 			"type": "string"
 		},
-		"copyText":{
+		"copyText": {
 			"type": "string",
-			"default":""
+			"default": ""
 		},
 		"copyTextSuccess": {
 			"type": "string",

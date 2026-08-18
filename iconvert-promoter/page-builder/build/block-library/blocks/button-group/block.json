@@ -1,6 +1,7 @@
 {
 	"name": "cspromo/buttongroupextended",
 	"category": "kubio-basic",
+	"title": "Buttons",
 	"supports": {
 		"kubio": {
 			"default": {

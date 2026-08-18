@@ -9,23 +9,17 @@ return array(
 		),
 		'rel' => 'button-group/index.php'
 	),
-	'button' => array(
-		'classes' => array(
-			'ButtonBlock'
-		),
-		'rel' => 'button/index.php'
-	),
-	'column' => array(
-		'classes' => array(
-			'ColumnBlock'
-		),
-		'rel' => 'column/index.php'
-	),
 	'divider' => array(
 		'classes' => array(
 			'DividerBlock'
 		),
 		'rel' => 'divider/index.php'
+	),
+	'button' => array(
+		'classes' => array(
+			'ButtonBlock'
+		),
+		'rel' => 'button/index.php'
 	),
 	'heading' => array(
 		'classes' => array(
@@ -57,18 +51,18 @@ return array(
 		),
 		'rel' => 'link-group/index.php'
 	),
+	'row' => array(
+		'classes' => array(
+			'RowBlock'
+		),
+		'rel' => 'row/index.php'
+	),
 	'social-icons' => array(
 		'classes' => array(
 			'SocialIconsBlock',
 			'SocialIconBlock'
 		),
 		'rel' => 'social-icons/index.php'
-	),
-	'row' => array(
-		'classes' => array(
-			'RowBlock'
-		),
-		'rel' => 'row/index.php'
 	),
 	'shortcode' => array(
 		'classes' => array(
@@ -105,5 +99,11 @@ return array(
 			'IconListItemBlock'
 		),
 		'rel' => 'icon-list/blocks/icon-list-item/index.php'
+	),
+	'column' => array(
+		'classes' => array(
+			'ColumnBlock'
+		),
+		'rel' => 'column/index.php'
 	)
 );

@@ -1,6 +1,7 @@
 {
 	"name": "kubio/iconlist",
 	"category": "kubio-components",
+	"title": "Icon List",
 	"attributes": {
 		"kubio": {
 			"type": "object"

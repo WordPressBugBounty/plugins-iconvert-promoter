@@ -2,6 +2,7 @@
 	"name": "cspromo/promopopup",
 	"category": "kubio-basic",
 	"usesContext": [ "postId", "postType" ],
+	"title": "Promo Popup",
 	"attributes": {
 		"kubio": {
 			"type": "object"

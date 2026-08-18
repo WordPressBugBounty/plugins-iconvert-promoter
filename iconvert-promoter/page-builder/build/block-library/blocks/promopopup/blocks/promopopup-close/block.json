@@ -1,9 +1,8 @@
 {
 	"name": "cspromo/promopopupclose",
 	"category": "kubio-components",
-	"usesContext": [
-		"navigation"
-	],
+	"title": "Close Popup Icon",
+	"usesContext": [ "navigation" ],
 	"attributes": {
 		"kubio": {
 			"type": "object"

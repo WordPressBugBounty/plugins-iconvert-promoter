@@ -1,6 +1,7 @@
 {
 	"name": "kubio/shortcode",
 	"category": "kubio-components",
+	"title": "Shortcode",
 	"attributes": {
 		"kubio": {
 			"type": "object"

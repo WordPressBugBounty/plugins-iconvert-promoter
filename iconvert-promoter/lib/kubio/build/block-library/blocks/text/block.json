@@ -1,6 +1,7 @@
 {
 	"name": "kubio/text",
 	"category": "kubio-basic",
+	"title": "Paragraph",
 	"attributes": {
 		"kubio": {
 			"type": "object"

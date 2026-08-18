@@ -1,6 +1,7 @@
 {
 	"name": "kubio/linkgroup",
 	"category": "kubio-basic",
+	"title": "Link Group",
 	"attributes": {
 		"kubio": {
 			"type": "object"
@@ -18,18 +19,14 @@
 			"elementsByName": {
 				"outer": {
 					"props": {
-						"className": [
-							"h-x-container"
-						]
+						"className": [ "h-x-container" ]
 					},
 					"wrapper": true,
 					"default": true
 				},
 				"spacing": {
 					"props": {
-						"className": [
-							"h-x-container-inner"
-						]
+						"className": [ "h-x-container-inner" ]
 					}
 				},
 				"hspace": {

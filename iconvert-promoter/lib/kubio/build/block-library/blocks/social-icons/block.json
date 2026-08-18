@@ -1,6 +1,7 @@
 {
 	"name": "kubio/social-icons",
 	"category": "kubio-components",
+	"title": "Social Icons",
 	"attributes": {
 		"kubio": {
 			"type": "object"
@@ -20,9 +21,7 @@
 			"elementsByName": {
 				"outer": {
 					"props": {
-						"className": [
-							"social-icons--container"
-						]
+						"className": [ "social-icons--container" ]
 					},
 					"wrapper": true,
 					"default": true

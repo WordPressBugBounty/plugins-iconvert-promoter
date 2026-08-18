@@ -3,17 +3,17 @@
 /** Kubio - automatically generated file **/
 
 return array(
-	'button' => array(
-		'classes' => array(
-			'CsPromoButtonBlock'
-		),
-		'rel' => 'button/index.php'
-	),
 	'button-group' => array(
 		'classes' => array(
 			'CsPromoButtonGroupBlock'
 		),
 		'rel' => 'button-group/index.php'
+	),
+	'promopopup' => array(
+		'classes' => array(
+			'PromoPopupBlock'
+		),
+		'rel' => 'promopopup/index.php'
 	),
 	'countdown' => array(
 		'classes' => array(
@@ -21,11 +21,11 @@ return array(
 		),
 		'rel' => 'countdown/index.php'
 	),
-	'promopopup' => array(
+	'button' => array(
 		'classes' => array(
-			'PromoPopupBlock'
+			'CsPromoButtonBlock'
 		),
-		'rel' => 'promopopup/index.php'
+		'rel' => 'button/index.php'
 	),
 	'subscribe' => array(
 		'classes' => array(

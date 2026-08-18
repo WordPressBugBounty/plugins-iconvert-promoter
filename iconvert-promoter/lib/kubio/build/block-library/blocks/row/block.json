@@ -1,16 +1,17 @@
 {
 	"name": "kubio/row",
 	"category": "kubio-basic",
+	"title": "Columns",
 	"attributes": {
 		"kubio": {
 			"type": "object"
 		},
-	  	"templateLock": {
-		  "type": "string"
+		"templateLock": {
+			"type": "string"
 		}
 	},
 	"supports": {
-	    "anchor": true,
+		"anchor": true,
 		"kubio": {
 			"appearanceEffect": true,
 			"props": {
@@ -40,7 +41,7 @@
 				"center": {},
 				"inner": {
 					"props": {
-						"className": ["h-row"]
+						"className": [ "h-row" ]
 					}
 				},
 				"outerGaps": {

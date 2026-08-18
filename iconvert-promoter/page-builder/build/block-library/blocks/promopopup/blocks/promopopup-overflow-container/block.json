@@ -1,6 +1,7 @@
 {
 	"name": "cspromo/promopopupoverflow",
 	"category": "kubio-components",
+	"title": "Scrolling container",
 	"usesContext": [ "navigation" ],
 	"attributes": {
 		"kubio": {
@@ -39,9 +40,7 @@
 				"outer": {
 					"default": true,
 					"wrapper": true,
-					"props": {
-						
-					}
+					"props": {}
 				},
 				"inner": {
 					"props": {

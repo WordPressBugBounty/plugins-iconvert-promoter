@@ -1,21 +1,20 @@
 {
 	"name": "cspromo/countdownitem",
-	"parent": [
-		"cspromo/countdown"
-	],
+	"parent": [ "cspromo/countdown" ],
+	"title": "Countdown Item",
 	"attributes": {
 		"kubio": {
 			"type": "object"
 		},
 		"itemType": {
 			"type": "string",
-			"default":"d"
+			"default": "d"
 		},
 		"itemName": {
 			"type": "string",
 			"default": "Days"
 		},
-		"itemDisplay":{
+		"itemDisplay": {
 			"type": "string",
 			"default": "block"
 		},
@@ -28,9 +27,7 @@
 		"kubio": {
 			"default": {
 				"style": {
-					"descendants": {						
-						
-					}
+					"descendants": {}
 				}
 			},
 			"elementsEnum": {

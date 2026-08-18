@@ -1,6 +1,7 @@
 {
 	"name": "kubio/video",
 	"category": "kubio-basic",
+	"title": "Video",
 	"attributes": {
 		"kubio": {
 			"type": "object"

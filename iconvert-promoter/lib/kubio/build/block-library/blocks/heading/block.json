@@ -1,6 +1,7 @@
 {
 	"name": "kubio/heading",
 	"category": "kubio-basic",
+	"title": "Heading",
 	"attributes": {
 		"kubio": {
 			"type": "object"

@@ -1,6 +1,7 @@
 {
 	"name": "cspromo/countdown",
 	"category": "kubio-basic",
+	"title": "Countdown",
 	"attributes": {
 		"kubio": {
 			"type": "object"
@@ -8,44 +9,44 @@
 		"cdDateTime": {
 			"type": "string"
 		},
-		"utcZone":{
+		"utcZone": {
 			"type": "string"
 		},
-		"evergreenHours":{
+		"evergreenHours": {
 			"type": "number",
-			"default":2
+			"default": 2
 		},
-		"evergreenMinutes":{
+		"evergreenMinutes": {
 			"type": "number",
-			"default":0
+			"default": 0
 		},
-		"datetimetype":{
+		"datetimetype": {
 			"type": "string",
-			"default":"due-date"
+			"default": "due-date"
 		},
-		"datetimeendbehavior":{
+		"datetimeendbehavior": {
 			"type": "string",
-			"default":"none"
+			"default": "none"
 		},
-		"activateDays":{
+		"activateDays": {
 			"type": "boolean",
-			"default":true
+			"default": true
 		},
-		"activateHours":{
+		"activateHours": {
 			"type": "boolean",
-			"default":true
+			"default": true
 		},
-		"activateMinutes":{
+		"activateMinutes": {
 			"type": "boolean",
-			"default":true
+			"default": true
 		},
-		"activateSeconds":{
+		"activateSeconds": {
 			"type": "boolean",
-			"default":true
+			"default": true
 		},
-		"cookieId":{
-			"type":"string"
-		},		
+		"cookieId": {
+			"type": "string"
+		},
 		"labels": {
 			"type": "object",
 			"default": {
@@ -75,7 +76,6 @@
 				"text": ":"
 			}
 		}
-
 	},
 
 	"supports": {
@@ -89,8 +89,8 @@
 				},
 				"style": {
 					"descendants": {
-						"container":{
-							"typography":{
+						"container": {
+							"typography": {
 								"family": "Open Sans",
 								"weight": 800,
 								"style": "normal",
@@ -99,9 +99,9 @@
 									"value": 20
 								},
 								"color": "rgba(var(--kubio-color-6),1)",
-								"lineHeight":{
-									"value":1,
-									"unit":""
+								"lineHeight": {
+									"value": 1,
+									"unit": ""
 								}
 							}
 						},
@@ -181,7 +181,6 @@
 					"wrapper": true
 				},
 				"container": {
-		
 					"default": true
 				},
 				"countdownItem": {
@@ -189,10 +188,10 @@
 				},
 				"countdownItemText": {
 					"selector": ".wp-block-cspromo-countdownitem span:nth-child(1)"
-				},								
+				},
 				"countdownItemLabel": {
 					"selector": ".wp-block-cspromo-countdownitem span:nth-child(2)"
-				},				
+				},
 				"separator": {
 					"selector": ".icp-countdown-separator"
 				},

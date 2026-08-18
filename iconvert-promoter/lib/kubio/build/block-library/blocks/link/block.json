@@ -1,6 +1,7 @@
 {
 	"name": "kubio/link",
 	"category": "kubio-basic",
+	"title": "Link",
 	"attributes": {
 		"kubio": {
 			"type": "object"
@@ -71,18 +72,13 @@
 					"prefixWithTag": true,
 					"props": {
 						"tag": "a",
-						"className": [
-							"h-w-100",
-							"h-global-transition"
-						]
+						"className": [ "h-w-100", "h-global-transition" ]
 					}
 				},
 				"text": {
 					"props": {
 						"tag": "span",
-						"className": [
-							"kubio-inherit-typography"
-						]
+						"className": [ "kubio-inherit-typography" ]
 					}
 				},
 				"icon": {

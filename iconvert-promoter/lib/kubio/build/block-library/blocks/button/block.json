@@ -1,6 +1,7 @@
 {
 	"name": "kubio/button",
 	"category": "kubio-basic",
+	"title": "Button",
 	"attributes": {
 		"kubio": {
 			"type": "object"
@@ -64,7 +65,7 @@
 					"wrapper": true,
 					"props": {
 						"tag": "span",
-						"className": ["kubio-button-container"]
+						"className": [ "kubio-button-container" ]
 					}
 				},
 				"link": {
@@ -73,13 +74,13 @@
 					"useWrapperPrefix": true,
 					"props": {
 						"tag": "a",
-						"className": ["h-w-100", "h-global-transition"]
+						"className": [ "h-w-100", "h-global-transition" ]
 					}
 				},
 				"text": {
 					"props": {
 						"tag": "span",
-						"className": ["kubio-inherit-typography"]
+						"className": [ "kubio-inherit-typography" ]
 					}
 				},
 				"icon": {

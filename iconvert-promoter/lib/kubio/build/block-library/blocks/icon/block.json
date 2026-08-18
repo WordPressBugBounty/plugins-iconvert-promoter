@@ -1,6 +1,7 @@
 {
 	"name": "kubio/icon",
 	"category": "kubio-basic",
+	"title": "Icon",
 	"attributes": {
 		"kubio": {
 			"type": "object"
@@ -31,9 +32,7 @@
 					"default": true,
 					"props": {
 						"tag": "icon",
-						"className": [
-							"h-global-transition"
-						]
+						"className": [ "h-global-transition" ]
 					}
 				}
 			},

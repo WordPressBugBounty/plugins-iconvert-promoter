@@ -1,8 +1,7 @@
 {
 	"name": "cspromo/countdownseparator",
-	"parent": [
-		"cspromo/countdown"
-	],
+	"parent": [ "cspromo/countdown" ],
+	"title": "Countdown Separator",
 	"attributes": {
 		"kubio": {
 			"type": "object"
@@ -13,7 +12,7 @@
 		},
 		"itemType": {
 			"type": "string",
-			"default":"d"
+			"default": "d"
 		},
 		"separatorShow": {
 			"type": "boolean",
@@ -25,9 +24,7 @@
 			"default": {
 				"style": {
 					"descendants": {
-						"outer": {
-							
-						}
+						"outer": {}
 					}
 				}
 			},

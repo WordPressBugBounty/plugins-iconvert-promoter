@@ -1,9 +1,8 @@
 {
 	"name": "kubio/social-icon",
 	"category": "kubio-basic",
-	"parent": [
-		"kubio/social-icons"
-	],
+	"title": "Social Icon",
+	"parent": [ "kubio/social-icons" ],
 	"attributes": {
 		"kubio": {
 			"type": "object"
@@ -37,9 +36,7 @@
 					"prefixWithTag": true,
 					"props": {
 						"tag": "a",
-						"className": [
-							"social-icon-link"
-						]
+						"className": [ "social-icon-link" ]
 					}
 				},
 				"icon": {

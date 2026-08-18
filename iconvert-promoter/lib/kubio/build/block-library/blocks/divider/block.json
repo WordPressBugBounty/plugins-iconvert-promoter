@@ -1,5 +1,6 @@
 {
 	"name": "kubio/divider",
+	"title": "Divider",
 	"category": "kubio-basic",
 	"attributes": {
 		"kubio": {
@@ -95,17 +96,13 @@
 				"outer": {
 					"wrapper": true,
 					"default": true,
-					"className": [
-						"kubio-divider"
-					]
+					"className": [ "kubio-divider" ]
 				},
 				"width-container": {
 					"internal": true
 				},
 				"line": {
-					"className": [
-						"canvas-divider"
-					]
+					"className": [ "canvas-divider" ]
 				},
 				"inner": {
 					"props": {
@@ -142,7 +139,7 @@
 								"type": "element",
 								"props": {
 									"name": "line",
-								    "shouldRender": "computed.iconEnabled"
+									"shouldRender": "computed.iconEnabled"
 								}
 							}
 						]

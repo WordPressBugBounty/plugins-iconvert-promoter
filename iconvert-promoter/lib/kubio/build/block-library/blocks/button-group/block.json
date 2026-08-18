@@ -1,5 +1,6 @@
 {
 	"name": "kubio/buttongroup",
+	"title": "Button Group",
 	"category": "kubio-basic",
 	"attributes": {
 		"kubio": {
@@ -14,19 +15,19 @@
 				"SPACING": "spacing",
 				"H_SPACE": "hspace",
 				"H_SPACE_GROUP": "hSpaceGroup",
-			  	"ICON": "icon"
+				"ICON": "icon"
 			},
 			"elementsByName": {
 				"outer": {
 					"props": {
-						"className": ["h-x-container"]
+						"className": [ "h-x-container" ]
 					},
 					"wrapper": true,
 					"default": true
 				},
 				"spacing": {
 					"props": {
-						"className": ["h-x-container-inner"]
+						"className": [ "h-x-container-inner" ]
 					}
 				},
 				"hspace": {

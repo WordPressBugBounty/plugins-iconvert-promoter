@@ -1,13 +1,9 @@
 {
 	"name": "kubio/iconlistitem",
 	"category": "kubio-basic",
-	"usesContext": [
-		"text",
-		"icon"
-	],
-	"parent": [
-		"kubio/iconlist"
-	],
+	"title": "Icon List Item",
+	"usesContext": [ "text", "icon" ],
+	"parent": [ "kubio/iconlist" ],
 	"attributes": {
 		"kubio": {
 			"type": "object"
@@ -53,42 +49,42 @@
 					"wrapper": false,
 					"default": true,
 					"props": {
-					    "className": "kubio-iconlistitem__item",
+						"className": "kubio-iconlistitem__item",
 						"tag": "li"
 					}
 				},
 				"link": {
 					"props": {
-					    "className": "kubio-iconlistitem__link",
+						"className": "kubio-iconlistitem__link",
 						"tag": "a"
 					}
 				},
 				"icon": {
 					"props": {
-					    "className": "kubio-iconlistitem__icon",
+						"className": "kubio-iconlistitem__icon",
 						"tag": "icon"
 					}
 				},
 				"text": {
 					"props": {
-					    "className": "kubio-iconlistitem__text",
+						"className": "kubio-iconlistitem__text",
 						"tag": "span"
 					}
 				},
 				"text-wrapper": {
 					"props": {
-					  "className": "kubio-iconlistitem__text-wrapper"
+						"className": "kubio-iconlistitem__text-wrapper"
 					}
 				},
 				"divider-wrapper": {
-				  "props": {
-					"className": "kubio-iconlistitem__divider-wrapper"
-				  }
+					"props": {
+						"className": "kubio-iconlistitem__divider-wrapper"
+					}
 				},
 				"divider": {
-				  "props": {
-					"className": "kubio-iconlistitem__divider"
-				  }
+					"props": {
+						"className": "kubio-iconlistitem__divider"
+					}
 				}
 			},
 			"template": {
@@ -101,9 +97,7 @@
 						"type": "element",
 						"props": {
 							"name": "divider-wrapper",
-							"className": [
-								"first-el-spacer"
-							],
+							"className": [ "first-el-spacer" ],
 							"shouldRender": "computed.isFirstChild"
 						}
 					},
@@ -136,9 +130,7 @@
 						"type": "element",
 						"props": {
 							"name": "divider-wrapper",
-							"className": [
-								"last-el-spacer"
-							],
+							"className": [ "last-el-spacer" ],
 							"shouldRender": "computed.isLastChild"
 						}
 					},
