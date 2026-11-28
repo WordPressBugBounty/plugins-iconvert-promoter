@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 
-$feature_available_only_in_pro = apply_filters( 'iconvertpr_feature_available_only_in_pro', true );
+$iconvertpr_feature_available_only_in_pro = apply_filters( 'iconvertpr_feature_available_only_in_pro', true );
 
 
 ?>
@@ -28,18 +28,18 @@ $feature_available_only_in_pro = apply_filters( 'iconvertpr_feature_available_on
 		<a class="ic-promo-button ic-promo-button-primary" href="<?php echo esc_url( kubio_get_site_urls()['upgrade_url'] ); ?>" target="_blank"><?php esc_html_e( 'Upgrade to PRO', 'iconvert-promoter' ); ?></a>
 	</div>
 </template>
-<input type="hidden" id="icp-preview-url" value="<?php echo esc_url( add_query_arg( array( '__iconvert-promoter-preview-remote-template' => 1 ), site_url() ) ); ?>">
+<input type="hidden" id="icp-preview-url" value="<?php echo esc_url( add_query_arg( array( '__iconvert-promoter-preview-remote-template' => 1, '_wpnonce' => wp_create_nonce( 'iconvertpr_preview_remote_template' ) ), site_url() ) ); ?>">
 <div class="d-flex flex-column flex-md-row promo-page-create h-100">
 	<div class="d-flex flex-column sidebar-create">
 		<div class="box-promo-type">
 			<div class="section-title"><?php esc_html_e( 'Choose element type:', 'iconvert-promoter' ); ?></div>
 			<div class="d-flex flex-column flex-wrap wrapper-types justify-content-center justify-content-sm-start">
-				<?php foreach ( $promoTypes as $keyPromoTypes => $valuePromoTypes ) : ?>
-					<label class="d-flex flex-column item <?php echo $keyPromoTypes === 'simple-popup' ? 'active' : ''; ?>" data-preview-img="<?php echo esc_attr( $valuePromoTypes['image_preview'] ); ?>">
+				<?php foreach ( $promoTypes as $iconvertpr_keyPromoTypes => $iconvertpr_valuePromoTypes ) : ?>
+					<label class="d-flex flex-column item <?php echo $iconvertpr_keyPromoTypes === 'simple-popup' ? 'active' : ''; ?>" data-preview-img="<?php echo esc_attr( $iconvertpr_valuePromoTypes['image_preview'] ); ?>">
 						<span class="d-flex flex-row justify-content-center wrapper-title">
-							<span class="title"><?php echo esc_html( $valuePromoTypes['name'] ); ?></span>
+							<span class="title"><?php echo esc_html( $iconvertpr_valuePromoTypes['name'] ); ?></span>
 							<span class="radio">
-								<input type="radio" name="promo-type" value="<?php echo esc_attr( $keyPromoTypes ); ?>" <?php echo $keyPromoTypes === 'simple-popup' ? 'checked="checked"' : ''; ?> data-settings="<?php echo esc_attr( iconvertpr_data_to_json( $valuePromoTypes['settings'] ) ); ?>" />
+								<input type="radio" name="promo-type" value="<?php echo esc_attr( $iconvertpr_keyPromoTypes ); ?>" <?php echo $iconvertpr_keyPromoTypes === 'simple-popup' ? 'checked="checked"' : ''; ?> data-settings="<?php echo esc_attr( iconvertpr_data_to_json( $iconvertpr_valuePromoTypes['settings'] ) ); ?>" />
 							</span>
 						</span>
 					</label>
@@ -52,12 +52,12 @@ $feature_available_only_in_pro = apply_filters( 'iconvertpr_feature_available_on
 				<h3><?php esc_html_e( 'Position', 'iconvert-promoter' ); ?></h3>
 				<div class="position-matrix-options">
 					<select name="toggle-options-position">
-						<?php foreach ( $centeringOptions as $option => $data ) : ?>
-							<option value="<?php echo esc_attr( $option ); ?>" 
+						<?php foreach ( $centeringOptions as $iconvertpr_option => $iconvertpr_data ) : ?>
+							<option value="<?php echo esc_attr( $iconvertpr_option ); ?>" 
 														<?php
-														if ( $option === $defaultAlign ) :
+														if ( $iconvertpr_option === $defaultAlign ) :
 															?>
-								selected="selected" <?php endif; ?>  data-effects-sides="<?php echo esc_attr( wp_json_encode( $data['effects-sides'] ) ); ?>" ><?php echo esc_html( $data['label'] ); ?></option>
+								selected="selected" <?php endif; ?>  data-effects-sides="<?php echo esc_attr( wp_json_encode( $iconvertpr_data['effects-sides'] ) ); ?>" ><?php echo esc_html( $iconvertpr_data['label'] ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				</div>
@@ -82,13 +82,13 @@ $feature_available_only_in_pro = apply_filters( 'iconvertpr_feature_available_on
 				<div class="animations-in-options">
 					<h4><?php esc_html_e( 'Entrance animation', 'iconvert-promoter' ); ?></h4>
 					<select name="toggle-options-animation-in">
-						<?php foreach ( Promos::get_available_effects() as $effect ) : ?>
-							<?php if ( isset( $effect['value'] ) ) : ?>
-								<option value="<?php echo esc_attr( $effect['type'] ); ?>#<?php echo esc_attr( $effect['value'] ); ?>"><?php echo esc_html( $effect['label'] ); ?></option>
+						<?php foreach ( Promos::get_available_effects() as $iconvertpr_effect ) : ?>
+							<?php if ( isset( $iconvertpr_effect['value'] ) ) : ?>
+								<option value="<?php echo esc_attr( $iconvertpr_effect['type'] ); ?>#<?php echo esc_attr( $iconvertpr_effect['value'] ); ?>"><?php echo esc_html( $iconvertpr_effect['label'] ); ?></option>
 							<?php else : ?>
-								<optgroup label="<?php echo esc_attr( $effect['label'] ); ?>">
-									<?php foreach ( $effect['in'] as $animation => $effectLabel ) : ?>
-										<option value="<?php echo esc_attr( $effect['type'] ); ?>#<?php echo esc_attr( $animation ); ?>"><?php echo esc_html( $effectLabel ); ?></option>
+								<optgroup label="<?php echo esc_attr( $iconvertpr_effect['label'] ); ?>">
+									<?php foreach ( $iconvertpr_effect['in'] as $iconvertpr_animation => $iconvertpr_effectLabel ) : ?>
+										<option value="<?php echo esc_attr( $iconvertpr_effect['type'] ); ?>#<?php echo esc_attr( $iconvertpr_animation ); ?>"><?php echo esc_html( $iconvertpr_effectLabel ); ?></option>
 									<?php endforeach; ?>
 								</optgroup>								
 							<?php endif; ?>
@@ -98,13 +98,13 @@ $feature_available_only_in_pro = apply_filters( 'iconvertpr_feature_available_on
 				<div class="animations-out-options">
 					<h4><?php esc_html_e( 'Exit animation', 'iconvert-promoter' ); ?></h4>
 					<select name="toggle-options-animation-out">
-						<?php foreach ( Promos::get_available_effects() as $effect ) : ?>
-							<?php if ( isset( $effect['value'] ) ) : ?>
-								<option value="<?php echo esc_attr( $effect['type'] ); ?>#<?php echo esc_attr( $effect['value'] ); ?>"><?php echo esc_html( $effect['label'] ); ?></option>
+						<?php foreach ( Promos::get_available_effects() as $iconvertpr_effect ) : ?>
+							<?php if ( isset( $iconvertpr_effect['value'] ) ) : ?>
+								<option value="<?php echo esc_attr( $iconvertpr_effect['type'] ); ?>#<?php echo esc_attr( $iconvertpr_effect['value'] ); ?>"><?php echo esc_html( $iconvertpr_effect['label'] ); ?></option>
 							<?php else : ?>
-								<optgroup label="<?php echo esc_attr( $effect['label'] ); ?>">
-									<?php foreach ( $effect['out'] as $animation => $effectLabel ) : ?>
-										<option value="<?php echo esc_attr( $effect['type'] ); ?>#<?php echo esc_attr( $animation ); ?>"><?php echo esc_html( $effectLabel ); ?></option>
+								<optgroup label="<?php echo esc_attr( $iconvertpr_effect['label'] ); ?>">
+									<?php foreach ( $iconvertpr_effect['out'] as $iconvertpr_animation => $iconvertpr_effectLabel ) : ?>
+										<option value="<?php echo esc_attr( $iconvertpr_effect['type'] ); ?>#<?php echo esc_attr( $iconvertpr_animation ); ?>"><?php echo esc_html( $iconvertpr_effectLabel ); ?></option>
 									<?php endforeach; ?>
 								</optgroup>
 							<?php endif; ?>								
@@ -130,7 +130,7 @@ $feature_available_only_in_pro = apply_filters( 'iconvertpr_feature_available_on
 					<button data-category="*" class="ic-promo-button ic-promo-button-primary ic-promo-button-sm active"><?php esc_html_e( 'All', 'iconvert-promoter' ); ?></button>
 				</div>
 			</div>
-			<div class="wrapper-templates" <?php echo $feature_available_only_in_pro ? 'data-template-list-is-pro-preview' : ''; ?>>
+			<div class="wrapper-templates" <?php echo $iconvertpr_feature_available_only_in_pro ? 'data-template-list-is-pro-preview' : ''; ?>>
 				<div class="d-flex flex-wrap align-content-start templates"></div>
 			</div>
 		</div>

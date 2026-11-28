@@ -1,6 +1,8 @@
 <?php
 namespace KPromo;
 
+defined( 'ABSPATH' ) || exit;
+
 use KPromo\Core\Utils;
 
 function kubio_clean_cache_plugins( $post_id, $post, $update ) {

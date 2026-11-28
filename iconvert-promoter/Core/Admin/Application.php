@@ -4,7 +4,6 @@ namespace CSPromo\Core\Admin;
 use CSPromo\Core\Admin\Actions\Assets;
 use CSPromo\Core\Admin\Structure\Menus;
 use CSPromo\Core\Admin\Actions\EmailListActions;
-use CSPromo\Core\Admin\Actions\Plugin\Integrate;
 use CSPromo\Core\Admin\Actions\SubscriberActions;
 use CSPromo\Core\Admin\Actions\Ajax\PromoAjaxActions;
 use CSPromo\Core\Admin\Actions\Ajax\TemplatesAjaxActions;
@@ -23,9 +22,6 @@ class Application {
 		iconvertpr_registry_set( 'popup_page_edit_url', add_query_arg( array( 'page' => ICONVERTPR_PAGE_ID . '-richtext' ), admin_url( 'admin.php' ) ) );
 
 		add_filter( 'plugin_row_meta', __CLASS__ . '::plugin_row_meta', 10, 4 );
-
-		//activate/deactivate hooks
-		Integrate::run();
 
 		//admin menus
 		$adminMenu = new Menus();

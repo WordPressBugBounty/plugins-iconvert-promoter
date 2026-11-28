@@ -1,6 +1,8 @@
 <?php
 namespace KPromo;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook names come from Utils::getStringWithNamespacePrefix(), which prefixes them with this plugin's own namespace ( KPromo ).
+
 
 use KPromo\Core\Utils;
 

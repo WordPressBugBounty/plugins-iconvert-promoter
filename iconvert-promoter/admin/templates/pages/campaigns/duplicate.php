@@ -22,8 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<span><?php esc_html_e( 'Duplicate As', 'iconvert-promoter' ); ?></span>
 					</label>
 					<select name="duplicate-as" class="form-control" required>
-						<?php foreach ( PromoPopupsSettings::getTypes() as $key => $value ) : ?>
-							<option value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $value['name'] ); ?></option>
+						<?php foreach ( PromoPopupsSettings::getTypes() as $iconvertpr_key => $iconvertpr_value ) : ?>
+							<option value="<?php echo esc_attr( $iconvertpr_key ); ?>"><?php echo esc_html( $iconvertpr_value['name'] ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				</div>

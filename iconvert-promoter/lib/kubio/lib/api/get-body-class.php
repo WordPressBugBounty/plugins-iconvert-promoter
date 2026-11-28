@@ -1,8 +1,10 @@
 <?php
 namespace KPromo;
 
+defined( 'ABSPATH' ) || exit;
+
 use KPromo\Core\Utils;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 
 add_action(
 	'template_redirect',

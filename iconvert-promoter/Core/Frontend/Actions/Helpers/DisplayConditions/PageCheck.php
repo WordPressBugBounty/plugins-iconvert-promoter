@@ -70,11 +70,8 @@ class PageCheck {
 				break;
 
 			case 'specific_products':
-				if ( function_exists( 'wc_get_product' ) && is_single() ) {
-					$product = wc_get_product();
-					if ( in_array( $product->id, $entities_ids ) ) {
-						return true;
-					}
+				if ( function_exists( 'wc_get_product' ) && is_singular( 'product' ) && in_array( get_queried_object_id(), $entities_ids, true ) ) {
+					return true;
 				}
 				break;
 		}

@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
-$routes = array(
+$iconvertpr_routes = array(
 	ICONVERTPR_PAGE_ID           => array(
 		'promos.list'  => array( ListPromos::class, 'render' ), // default route
 		'promo.create' => array( Promos::class, 'create' ),
@@ -35,4 +35,4 @@ $routes = array(
 	),
 );
 
-iconvertpr_registry_set( 'admin.routes.web', $routes );
+iconvertpr_registry_set( 'admin.routes.web', $iconvertpr_routes );

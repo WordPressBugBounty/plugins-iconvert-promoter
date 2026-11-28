@@ -16,10 +16,10 @@ if(! defined('ABSPATH')) {
  * Get the template HTML.
  * This needs to run before <head> so that blocks can add scripts and styles in wp_head().
  */
-$template_html = get_the_block_template_html();
-PromoPreviewPage::registerInlineFonts($template_html);
+$iconvertpr_template_html = get_the_block_template_html();
+PromoPreviewPage::registerInlineFonts($iconvertpr_template_html);
 
-$template_html = str_replace('entry-content wp-block-post-content', 'entry-content-iconvert-promoter', $template_html);
+$iconvertpr_template_html = str_replace('entry-content wp-block-post-content', 'entry-content-iconvert-promoter', $iconvertpr_template_html);
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -32,7 +32,7 @@ $template_html = str_replace('entry-content wp-block-post-content', 'entry-conte
 <body <?php body_class(); ?>>
 	<?php wp_body_open(); ?>
 
-	<?php echo $template_html; // phpcs:ignore WordPress.Security.EscapeOutput 
+	<?php echo $iconvertpr_template_html; // phpcs:ignore WordPress.Security.EscapeOutput 
 	?>
 
 	<?php wp_footer(); ?>

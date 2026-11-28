@@ -43,7 +43,7 @@ class StatsService extends BasicCrud {
 		 */
 		global $wpdb;
 
-		return $wpdb->delete(
+		return $wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, no core API or cache layer for it.
 			$this->tablename,
 			array(
 				'post_id' => $popupID,
@@ -62,7 +62,7 @@ class StatsService extends BasicCrud {
 
 		global $wpdb;
 
-		$stats = $wpdb->get_results(
+		$stats = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- prepared; the plugin's own table, no core API or cache layer for it.
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				"SELECT event, SUM(hits) as hits FROM {$this->tablename} WHERE post_id = %d GROUP BY event",

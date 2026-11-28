@@ -1,7 +1,7 @@
 <?php
 namespace CSPromo\Core\Frontend\PopupGenerate;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 use KPromo\Core\StyleManager\StyleManager;
 use KPromo\Core\Utils as CoreUtils;
 
@@ -183,7 +183,7 @@ class PopupGenerator {
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			$query = "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE post_id IN ( {$ids} ) AND meta_key = '" . PopupGenerator::CACHE_META_KEY . "'";
 
-			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the ids go through intval() and the meta key is a class constant; one query for all the popups' cached meta.
 			$results = $wpdb->get_results( $query, ARRAY_A );
 			foreach ( $results as $result ) {
 				$popups[ intval( $result['post_id'] ) ] = maybe_unserialize( $result['meta_value'] );

@@ -33,17 +33,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<th class="cs-el-remove"><?php esc_html_e( 'Remove from list', 'iconvert-promoter' ); ?></th>
 					</thead>
 					<tbody>
-						<?php foreach ( $records as $record ) : ?>
+						<?php foreach ( $records as $iconvertpr_record ) : ?>
 							<tr>
-								<td><?php echo esc_html( $record->email ); ?></td>
-								<td><?php echo esc_html( wp_unslash( $record->name ) ); ?></td>
+								<td><?php echo esc_html( $iconvertpr_record->email ); ?></td>
+								<td><?php echo esc_html( wp_unslash( $iconvertpr_record->name ) ); ?></td>
 								<td>
-									<a class="cs-el-edit js-disable-middle-click" href="#" data-id="<?php echo esc_attr( $record->id ); ?>" data-bs-toggle="tooltip" data-placement="top" title="<?php esc_attr_e( 'Edit', 'iconvert-promoter' ); ?>">
+									<a class="cs-el-edit js-disable-middle-click" href="#" data-id="<?php echo esc_attr( $iconvertpr_record->id ); ?>" data-bs-toggle="tooltip" data-placement="top" title="<?php esc_attr_e( 'Edit', 'iconvert-promoter' ); ?>">
 										<i class="dashicons-before dashicons-edit js-disable-middle-click"></i>
 									</a>
 								</td>
 								<td class="cs-el-remove">
-									<a class="cs-el-delete js-disable-middle-click" href="#" data-id="<?php echo esc_attr( $record->id ); ?>" data-bs-toggle="tooltip" data-placement="top" title="<?php esc_attr_e( 'Remove from list', 'iconvert-promoter' ); ?>">
+									<a class="cs-el-delete js-disable-middle-click" href="#" data-id="<?php echo esc_attr( $iconvertpr_record->id ); ?>" data-bs-toggle="tooltip" data-placement="top" title="<?php esc_attr_e( 'Remove from list', 'iconvert-promoter' ); ?>">
 										<i class="dashicons-before dashicons-remove js-disable-middle-click"></i>
 									</a>
 								</td>

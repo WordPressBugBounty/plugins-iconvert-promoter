@@ -1,7 +1,7 @@
 <?php
 
 namespace CsPromoKubio;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 
 class Utils {
 	private static $root_namespace = null;

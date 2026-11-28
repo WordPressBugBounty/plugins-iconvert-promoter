@@ -66,7 +66,7 @@ class TemplatePartBlockBase extends BlockBase {
 						'post_type'      => 'wp_template_part',
 						'post_status'    => 'publish',
 						'post_name__in'  => array( $slug ),
-						'tax_query'      => array(
+						'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- a single template / template part lookup, one row, no_found_rows.
 							array(
 								'taxonomy' => 'wp_theme',
 								'field'    => 'slug',

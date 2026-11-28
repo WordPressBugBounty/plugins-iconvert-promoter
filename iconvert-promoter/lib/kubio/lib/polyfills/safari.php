@@ -2,35 +2,22 @@
 namespace KPromo;
 
 use KPromo\Core\Utils;
-use Wolfcast\BrowserDetection;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
+/**
+ * Feature tests for Safari, in the page head: flex gap ( Safari before 14.1, iOS before 14.5 ) and
+ * background-attachment: fixed ( iOS, iPadOS ). Each adds a class to <html> when the browser lacks the feature
+ * ( kubio-enable-gap-fallback, kubio-attachment-fixed-support-fallback, styles/partials/_polyfills.scss ).
+ *
+ * Printed for every browser: the tests run in the browser, so the HTML is the same for every visitor and a page
+ * cache can serve it. They used to be printed only for the user agents wolfcast/browser-detection reported as Apple.
+ * Not enqueued: printed inline, as early as possible, to avoid the layout shift of the gap fallback.
+ */
 function kubio_safari_gap_fallback() {
-	$browser    = new BrowserDetection();
-	$version    = $browser->getVersion();
-	$os_version = $browser->getPlatformVersion( true );
-
-	$is_safari_without_gap_support = false;
-
-	// because every browser on iOS is actually Safari we just check for the iOS version
-	if ( $browser->getPlatform() === BrowserDetection::PLATFORM_IOS && version_compare( $os_version, '14.5', '<' ) ) {
-			$is_safari_without_gap_support = true;
-	}
-
-	if ( $browser->getPlatform() === BrowserDetection::PLATFORM_MACINTOSH && $browser->getName() === BrowserDetection::BROWSER_SAFARI && $browser->compareVersions( $version, '14' ) <= 1 ) {
-		$is_safari_without_gap_support = true;
-	}
-
-	if ( $is_safari_without_gap_support ) {
-		// we add this script without enqueuing it, because we want to run it as early as possible
-		// to avoid any layout shifts caused by the gap fallback
-		add_action(
-			'wp_head',
-			function () {
-				?>
+	?>
 			<script>
 				(function(){
 					var flex = document.createElement('div');
@@ -54,16 +41,10 @@ function kubio_safari_gap_fallback() {
 				})();
 			</script>
 				<?php
-			},
-			5
-		);
-	}
+}
 
-	if ( $browser->getPlatform() === BrowserDetection::PLATFORM_IOS || $browser->getPlatform() === BrowserDetection::PLATFORM_MACINTOSH ) {
-		add_action(
-			'wp_head',
-			function () {
-				?>
+function kubio_safari_attachment_fixed_fallback() {
+	?>
 					<script>
 						(function(){
 							var docEL = document.documentElement;
@@ -86,10 +67,11 @@ function kubio_safari_gap_fallback() {
 					</script>
 
 				<?php
-			},
-			5
-		);
-	}
 }
+
+// Kubio and the other plugins with this copy print the same tests: only one copy runs. Older copies print them from init.
 Utils::onlyRunOnceForAllKubio( 'init', 'kubio_safari_gap_fallback' );
-add_action( 'init', __NAMESPACE__ . '\\kubio_safari_gap_fallback' );
+Utils::onlyRunOnceForAllKubio( 'wp_head', 'kubio_safari_gap_fallback' );
+Utils::onlyRunOnceForAllKubio( 'wp_head', 'kubio_safari_attachment_fixed_fallback' );
+add_action( 'wp_head', __NAMESPACE__ . '\\kubio_safari_gap_fallback', 5 );
+add_action( 'wp_head', __NAMESPACE__ . '\\kubio_safari_attachment_fixed_fallback', 5 );

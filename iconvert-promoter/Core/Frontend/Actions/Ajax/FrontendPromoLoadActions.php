@@ -235,9 +235,9 @@ class FrontendPromoLoadActions {
 		);
 
 		// we enqueue the styles and scripts so we can server the correct styles and scripts for the popup
-		do_action( 'wp_enqueue_scripts' );
-		do_action( 'wp_print_head_scripts' );
-		do_action( 'wp_print_footer_scripts' );
+		do_action( 'wp_enqueue_scripts' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a core hook, fired on purpose.
+		do_action( 'wp_print_head_scripts' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a core hook, fired on purpose.
+		do_action( 'wp_print_footer_scripts' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a core hook, fired on purpose.
 		$head = ob_get_clean();
 
 		return $head;

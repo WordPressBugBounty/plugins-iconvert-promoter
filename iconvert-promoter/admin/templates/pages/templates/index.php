@@ -14,20 +14,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="no-records"><?php esc_html_e( 'No templates found.', 'iconvert-promoter' ); ?></div>
 			<?php else : ?>
 				<div class="row">
-					<?php foreach ( $records as $record ) : ?>
+					<?php foreach ( $records as $iconvertpr_record ) : ?>
 						<div class="col-lg-3 col-md-2">
 							<div class="card">
-								<?php if ( $record->image ) : ?>
+								<?php if ( $iconvertpr_record->image ) : ?>
 									<?php //phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage ?>
-									<img class="card-img-top" src="<?php echo esc_url( $record->image ); ?>" alt="<?php echo esc_attr( $record->name ); ?>">
+									<img class="card-img-top" src="<?php echo esc_url( $iconvertpr_record->image ); ?>" alt="<?php echo esc_attr( $iconvertpr_record->name ); ?>">
 									<?php else : ?>
 									<?php //phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage ?>
-									<img class="card-img-top" src="<?php echo esc_url( ICONVERTPR_URL . 'admin/assets/images/popup-templates/no-image.png' ); ?>" alt="<?php echo esc_attr( $record->name ); ?>">
+									<img class="card-img-top" src="<?php echo esc_url( ICONVERTPR_URL . 'admin/assets/images/popup-templates/no-image.png' ); ?>" alt="<?php echo esc_attr( $iconvertpr_record->name ); ?>">
 								<?php endif; ?>
 
 								<div class="card-body">
-									<h5 class="card-title"><?php echo esc_html( $record->name ); ?></h5>
-									<a href="#" class="btn btn-primary promo-select-template" data-template="<?php echo esc_attr( $record->id ); ?>" data-popup="<?php echo esc_attr( $popup['id'] ); ?>"><?php esc_html_e( 'Use this template', 'iconvert-promoter' ); ?></a>
+									<h5 class="card-title"><?php echo esc_html( $iconvertpr_record->name ); ?></h5>
+									<a href="#" class="btn btn-primary promo-select-template" data-template="<?php echo esc_attr( $iconvertpr_record->id ); ?>" data-popup="<?php echo esc_attr( $popup['id'] ); ?>"><?php esc_html_e( 'Use this template', 'iconvert-promoter' ); ?></a>
 								</div>
 							</div>
 						</div>

@@ -36,7 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 									<?php
-									$why_items = array(
+									$iconvertpr_why_items = array(
 										array(
 											'title' => esc_html__( '380+ Premium Templates', 'iconvert-promoter' ),
 											'desc'  => esc_html__( 'Access high-converting designs for any campaign.', 'iconvert-promoter' ),
@@ -59,10 +59,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 										),
 									);
 
-									foreach ( $why_items as $item ) :
+									foreach ( $iconvertpr_why_items as $iconvertpr_item ) :
 										?>
 										<li>
-											<strong><?php echo esc_html( $item['title'] ); ?></strong> - <?php echo esc_html( $item['desc'] ); ?>
+											<strong><?php echo esc_html( $iconvertpr_item['title'] ); ?></strong> - <?php echo esc_html( $iconvertpr_item['desc'] ); ?>
 										</li>
 									<?php endforeach; ?>
 								</ul>
@@ -75,7 +75,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<p><?php esc_html_e( 'Upgrading to iConvert Promoter PRO unlocks powerful features and tools to help you create high-converting website pop-ups—effortlessly.', 'iconvert-promoter' ); ?></p>
 							<h5><?php esc_html_e( 'How to Upgrade in 3 Simple Steps', 'iconvert-promoter' ); ?></h5>
 								<?php
-								$upgrade_steps = array(
+								$iconvertpr_upgrade_steps = array(
 									array(
 										'title' => esc_html__( 'Purchase an iConvert Promoter PRO License', 'iconvert-promoter' ),
 										'desc'  => esc_html__( 'Select the plan that fits your needs.', 'iconvert-promoter' ),
@@ -92,10 +92,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 								);
 								?>
 							<ul class="ic-upgrade-steps-list">
-								<?php foreach ( $upgrade_steps as $index => $step ) : ?>
+								<?php foreach ( $iconvertpr_upgrade_steps as $iconvertpr_index => $iconvertpr_step ) : ?>
 									<li>
-										<span class="ic-upgrade-step-number"><?php echo esc_html( $index + 1 ); ?></span>
-										<span><strong><?php echo esc_html( $step['title'] ); ?></strong> - <?php echo esc_html( $step['desc'] ); ?></span>
+										<span class="ic-upgrade-step-number"><?php echo esc_html( $iconvertpr_index + 1 ); ?></span>
+										<span><strong><?php echo esc_html( $iconvertpr_step['title'] ); ?></strong> - <?php echo esc_html( $iconvertpr_step['desc'] ); ?></span>
 									</li>
 								<?php endforeach; ?>
 							</ul>

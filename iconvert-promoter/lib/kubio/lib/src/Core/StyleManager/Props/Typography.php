@@ -3,7 +3,7 @@
 
 namespace KPromo\Core\StyleManager\Props;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 use KPromo\Config;
 use KPromo\Core\LodashBasic;
 use KPromo\Core\Registry;

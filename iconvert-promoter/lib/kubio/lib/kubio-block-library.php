@@ -2,7 +2,9 @@
 
 namespace KPromo;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook names come from Utils::getStringWithNamespacePrefix(), which prefixes them with this plugin's own namespace ( KPromo ).
+
+use KPromo\Core\Arr;
 use KPromo\Core\Registry;
 use KPromo\Core\Utils;
 
@@ -322,7 +324,7 @@ function kubio_register_block_type_from_metadata_array( $metadata, $args = array
 	 *
 	 */
 	$settings = apply_filters(
-		'block_type_metadata_settings',
+		'block_type_metadata_settings', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a core hook, fired on purpose.
 		array_merge(
 			$settings,
 			$args
@@ -417,7 +419,8 @@ function kubio_get_comment_delimited_block_content( $block_name, $block_attribut
 	}
 
 	$serialized_block_name = strip_core_block_namespace( $block_name );
-	$serialized_attributes = empty( $block_attributes ) ? '' : wp_json_encode( ( $block_attributes ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' ';
+	// Core's serializer: escapes --, <, >, & and \" so an attribute value cannot end the block comment.
+	$serialized_attributes = empty( $block_attributes ) ? '' : serialize_block_attributes( $block_attributes ) . ' ';
 
 	if ( empty( $block_content ) ) {
 		return sprintf( '<!-- wp:%s %s/-->', $serialized_block_name, $serialized_attributes );

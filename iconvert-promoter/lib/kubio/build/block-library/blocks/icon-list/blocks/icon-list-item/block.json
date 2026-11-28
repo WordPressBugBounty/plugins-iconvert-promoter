@@ -1,4 +1,5 @@
 {
+	"apiVersion": 3,
 	"name": "kubio/iconlistitem",
 	"category": "kubio-basic",
 	"title": "Icon List Item",

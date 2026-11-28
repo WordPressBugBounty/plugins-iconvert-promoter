@@ -5,7 +5,7 @@ namespace CSPromo\Core\Services;
 use CSPromo\Core\Admin\Api\TemplatesApi;
 use CSPromo\Core\Admin\Pages\Promos;
 use CSPromo\Core\DB\BasicCrud;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 
 class TemplatesService extends BasicCrud {
 

@@ -14,7 +14,7 @@ class BackgroundVideo extends ElementBase {
 	}
 
 	public function wrapperComputedStyle() {
-		$url   = $this->get( 'poster.url' );
+		$url   = esc_url( (string) $this->get( 'poster.url' ) );
 		$style = array(
 			'backgroundImage' => "url(\"$url\")",
 		);

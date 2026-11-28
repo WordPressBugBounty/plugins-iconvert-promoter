@@ -2,11 +2,11 @@
 
 namespace CSPromo\Core\Frontend\Pages;
 
-use CSPromo\Core\Admin\Pages\Promos;
 use CSPromo\Core\PostTypes\PromoPopups;
 use CSPromo\Core\Traits\HasTemplate;
 use CSPromo\Core\Frontend\PopupGenerate\PopupsListGenerator;
 use CSPromo\Core\Services\TemplatesService;
+use CSPromo\Core\Helpers\Sanitizer;
 use KPromo\Core\Registry;
 use KPromo\Core\StyleManager\StyleManager;
 use stdClass;
@@ -18,8 +18,24 @@ class PromoPreviewPage {
 	private $separator = '#';
 
 	public function __construct() {
+		add_action( 'wp_loaded', array( $this, 'guard_campaign_preview' ) );
 		add_action( 'wp_loaded', array( $this, 'preview' ) );
 		add_filter( 'single_template', array( $this, 'page_template' ) );
+	}
+
+	/**
+	 * The campaign preview ( ?__iconvert-promoter-preview=<ID> ) renders any campaign, inactive ones too,
+	 * so it is limited to the users who manage campaigns ( the plugin's admin pages need manage_options ).
+	 */
+	public function guard_campaign_preview() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only the presence of the parameter is checked.
+		if ( ! isset( $_GET['__iconvert-promoter-preview'] ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to preview campaigns.', 'iconvert-promoter' ), 403 );
+		}
 	}
 
 	//Load template for specific page
@@ -61,80 +77,78 @@ class PromoPreviewPage {
 	}
 
 	public function preview() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( isset( $_GET['__iconvert-promoter-preview-remote-template'] ) ) {
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$image = isset( $_GET['image'] ) ? sanitize_url( urldecode( $_GET['image'] ) ) : '';
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-			$promoType = isset( $_GET['promoType'] ) ? sanitize_text_field( $_GET['promoType'] ) : 'simple-popup';
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$aligns = isset( $_GET['position'] ) ? sanitize_text_field( urldecode( $_GET['position'] ) ) : 'center#center';
-			$inline = false;
-			
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$template_id = isset( $_GET['template_id'] ) ? sanitize_text_field( $_GET['template_id'] ) : 0;
-
-			if ( strpos( $aligns, $this->separator ) === false ) {
-				$verticalAlign   = $aligns;
-				$horizontalAlign = 'center';
-			} else {
-				list($verticalAlign, $horizontalAlign) = explode( $this->separator, $aligns );
-			}
-
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$contentPosition = isset( $_GET['contentPosition'] ) && $verticalAlign === 'start' ? urldecode( $_GET['contentPosition'] ) : 'over-content';
-
-			if ( $promoType === 'inline-promotion-bar' ) {
-				$inline = true;
-			}
-
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$animation_in = isset( $_GET['animationIn'] ) ? sanitize_text_field( $_GET['animationIn'] ) : '';
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$animation_out = isset( $_GET['animationOut'] ) ? sanitize_text_field( $_GET['animationOut'] ) : '';
-
-			$args = array(
-				'template_id'       => $template_id,
-
-				'promoType'         => $promoType,
-				'image'             => $image,
-				'verticalAlign'     => $verticalAlign,
-				'horizontalAlign'   => $horizontalAlign,
-				'contentPosition'   => $contentPosition,
-
-				'animationIn'       => $animation_in,
-				'animationOut'      => $animation_out,
-
-				'animationInClass'  => Promos::normalize_animation_class( $animation_in )['effect'],
-				'animationOutClass' => Promos::normalize_animation_class( $animation_out )['effect'],
-					// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-				'animationDuration' => isset( $_GET['animationDuration'] ) ? floatval( $_GET['animationDuration'] ) : 1,
-			);
-
-			$output = $this->wrapper( $args );
-
-			$skeleton = self::template(
-				'css-skeleton',
-				array(
-					'content' => $output,
-					'inline'  => $inline,
-				),
-				false,
-				'frontend'
-			);
-
-			self::template(
-				'preview',
-				array(
-					'content'  => $output,
-					'skeleton' => $skeleton,
-					'inline'   => $inline,
-				),
-				true,
-				'frontend'
-			);
-			die();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the nonce is checked below, before any value is read.
+		if ( ! isset( $_GET['__iconvert-promoter-preview-remote-template'] ) ) {
+			return;
 		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to preview templates.', 'iconvert-promoter' ), 403 );
+		}
+
+		check_admin_referer( 'iconvertpr_preview_remote_template' );
+
+		$template_id = isset( $_GET['template_id'] ) ? absint( $_GET['template_id'] ) : 0;
+
+		// sanitize_text_field() first ( what PHPCS knows ), then the Sanitizer keeps only known values.
+		$promoType     = Sanitizer::promoType( isset( $_GET['promoType'] ) ? sanitize_text_field( wp_unslash( $_GET['promoType'] ) ) : '' );
+		$position      = Sanitizer::position( isset( $_GET['position'] ) ? sanitize_text_field( wp_unslash( $_GET['position'] ) ) : '' );
+		$animation_in  = Sanitizer::animation( isset( $_GET['animationIn'] ) ? sanitize_text_field( wp_unslash( $_GET['animationIn'] ) ) : '' );
+		$animation_out = Sanitizer::animation( isset( $_GET['animationOut'] ) ? sanitize_text_field( wp_unslash( $_GET['animationOut'] ) ) : '' );
+		$duration      = Sanitizer::animationDuration( isset( $_GET['animationDuration'] ) ? sanitize_text_field( wp_unslash( $_GET['animationDuration'] ) ) : '' );
+
+		if ( strpos( $position, Sanitizer::SEPARATOR ) === false ) {
+			$verticalAlign   = $position;
+			$horizontalAlign = 'center';
+		} else {
+			list( $verticalAlign, $horizontalAlign ) = explode( Sanitizer::SEPARATOR, $position, 2 );
+		}
+
+		// The content position applies only to a floating bar at the top.
+		$contentPosition = 'over-content';
+		if ( $verticalAlign === 'start' && isset( $_GET['contentPosition'] ) ) {
+			$contentPosition = Sanitizer::contentPosition( sanitize_text_field( wp_unslash( $_GET['contentPosition'] ) ) );
+		}
+
+		$inline = $promoType === 'inline-promotion-bar';
+
+		$args = array(
+			'template_id'       => $template_id,
+
+			'promoType'         => $promoType,
+			'verticalAlign'     => $verticalAlign,
+			'horizontalAlign'   => $horizontalAlign,
+			'contentPosition'   => $contentPosition,
+
+			'animationIn'       => $animation_in,
+			'animationOut'      => $animation_out,
+
+			'animationDuration' => $duration,
+		);
+
+		$output = $this->wrapper( $args );
+
+		$skeleton = self::template(
+			'css-skeleton',
+			array(
+				'content' => $output,
+				'inline'  => $inline,
+			),
+			false,
+			'frontend'
+		);
+
+		self::template(
+			'preview',
+			array(
+				'content'  => $output,
+				'skeleton' => $skeleton,
+				'inline'   => $inline,
+			),
+			true,
+			'frontend'
+		);
+		die();
 	}
 
 	public static function registerInlineFonts( $content ) {
@@ -206,7 +220,7 @@ class PromoPreviewPage {
 				}
 			);
 
-			$content = apply_filters( 'the_content', $template_content );
+			$content = apply_filters( 'the_content', $template_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a core hook, fired on purpose.
 
 			self::registerInlineFonts( $content );
 

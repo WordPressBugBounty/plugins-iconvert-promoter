@@ -3,16 +3,17 @@
 /**
  * Plugin Name: iConvert Promoter
  * Description: A powerful and dynamic WordPress popup toolkit to grow your email list, retain customers, and boost conversions.
- * Version: 1.2.1
+ * Version: 1.3.0
  * Author: ExtendThemes
  * Text Domain: iconvert-promoter
  * License: GPL-3.0+
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Requires PHP: 7.4
- * Requires at least: 6.5
+ * Requires at least: 7.0
  */
 
 use CSPromo\Core\Activation;
+use CSPromo\Core\Admin\Actions\Plugin\Integrate;
 use CSPromo\Core\Frontend\Application;
 use CSPromo\Core\Frontend\API\CampaignsAPI;
 use CSPromo\Core\Frontend\API\EmailListsAPI;
@@ -59,7 +60,7 @@ if ( defined( 'ICONVERTPR_VERSION' ) ) {
 	return;
 }
 
-define('ICONVERTPR_VERSION', '1.2.1');
+define('ICONVERTPR_VERSION', '1.3.0');
 
 
 $GLOBALS['iconvertpr_autoloader'] = require_once __DIR__ . '/vendor/autoload.php';
@@ -67,7 +68,7 @@ $GLOBALS['iconvertpr_autoloader'] = require_once __DIR__ . '/vendor/autoload.php
 define('ICONVERTPR_PATH', plugin_dir_path(__FILE__));
 define('ICONVERTPR_URL', plugin_dir_url(__FILE__));
 define('ICONVERTPR_PAGE_FILE', __FILE__);
-define('ICONVERTPR_BUILD_NUMBER', '44' );
+define('ICONVERTPR_BUILD_NUMBER', '54' );
 
 define('ICONVERTPR_PAGE_ID', 'iconvertpr-promoter');
 define('ICONVERTPR_PAGE_SUBSCRIBERS', 'iconvertpr-promoter-subscribers');
@@ -110,6 +111,10 @@ require_once(ICONVERTPR_PATH . '/Core/Helpers/SinglePopup.php');
 
 
 new Activation();
+
+// activate/deactivate hooks ( the DB tables ): registered on every request, not only in wp-admin, so an activation
+// from WP-CLI ( `wp plugin activate` is not an admin request ) installs the tables too
+Integrate::run();
 
 //register the post type
 new PromoPopupsSetup();

@@ -1,6 +1,6 @@
 <?php
 
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 
 use function KPromo\kubio_get_site_urls;
 
@@ -8,8 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
-$mail_provider_fields       = isset( $mail_provider_fields ) ? $mail_provider_fields : array();
-$fully_configured_providers = array();
+$iconvertpr_mail_provider_fields = isset( $mail_provider_fields ) ? $mail_provider_fields : array();
+$iconvertpr_fully_configured_providers = array();
 
 ?>
 
@@ -34,38 +34,38 @@ $fully_configured_providers = array();
 			</div>
 			<div class="ic-integrations-content">
 				<div class="ic-integrations-list">
-				<?php foreach ( $mail_provider_fields as $provider => $provider_config ) : ?>
-					<div class="accordion section" data-mail-provider="<?php echo esc_attr( $provider ); ?>">
-						<div class="d-flex flex-row justify-content-between accordion-head collapsed" id="accordion-head-date-interval" data-bs-toggle="collapse" data-bs-target="#accordion-integration-<?php echo esc_attr( $provider ); ?>">
+				<?php foreach ( $iconvertpr_mail_provider_fields as $iconvertpr_provider => $iconvertpr_provider_config ) : ?>
+					<div class="accordion section" data-mail-provider="<?php echo esc_attr( $iconvertpr_provider ); ?>">
+						<div class="d-flex flex-row justify-content-between accordion-head collapsed" id="accordion-head-date-interval" data-bs-toggle="collapse" data-bs-target="#accordion-integration-<?php echo esc_attr( $iconvertpr_provider ); ?>">
 							<div class="group-name">
 									<div class="ic-integration-provider-icon">
 										<?php //phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage ?>
-										<img src="<?php echo esc_attr( $provider_config['icon'] ); ?>" alt="<?php echo esc_attr( $provider_config['title'] ); ?>" />
+										<img src="<?php echo esc_attr( $iconvertpr_provider_config['icon'] ); ?>" alt="<?php echo esc_attr( $iconvertpr_provider_config['title'] ); ?>" />
 									</div>
-								<?php echo esc_html( $provider_config['title'] ); ?>
+								<?php echo esc_html( $iconvertpr_provider_config['title'] ); ?>
 							</div>
 							<div class="arrow-down-icon d-flex"><i class="dashicons-before dashicons-arrow-down-alt2"></i></div>
 						</div>
-						<div class="accordion-body collapse" id="accordion-integration-<?php echo esc_attr( $provider ); ?>">
+						<div class="accordion-body collapse" id="accordion-integration-<?php echo esc_attr( $iconvertpr_provider ); ?>">
 							<div class="card-body">
 								<div class="container-fluid">
 									<div class="row">
 										<div class="col">
 											<div data-name="integration-form" method="POST" action="<?php echo esc_url( iconvertpr_generate_page_url( 'integrations.update', array(), ICONVERTPR_PAGE_INTEGRATIONS ) ); ?>">
-												<input type="hidden" name="provider" value="<?php echo esc_attr( $provider ); ?>" />
+												<input type="hidden" name="provider" value="<?php echo esc_attr( $iconvertpr_provider ); ?>" />
 												<div class="row">
 													<div class="col">
 														<div class="row">
-															<?php foreach ( $provider_config['fields'] as $field => $field_config ) : ?>
+															<?php foreach ( $iconvertpr_provider_config['fields'] as $iconvertpr_field => $iconvertpr_field_config ) : ?>
 															<div class="col subsection">
-																<?php $is_required = Arr::get( $field_config, 'required', false ); ?>
+																<?php $iconvertpr_is_required = Arr::get( $iconvertpr_field_config, 'required', false ); ?>
 																<div class="trigger element" data-pro="required">
 																	<div class="wrapper-trigger-switch">
 																		<div class="d-flex flex-row justify-content-between align-items-stretch">
 																			<div class="d-flex flex-wrap align-items-center">
 																					<span class="item-label">
-																					<?php echo esc_html( $field_config['label'] ); ?>
-																					<?php if ( $is_required ) : ?>
+																					<?php echo esc_html( $iconvertpr_field_config['label'] ); ?>
+																					<?php if ( $iconvertpr_is_required ) : ?>
 																						<span>*</span>
 																					<?php endif; ?>
 																				</span>
@@ -75,23 +75,23 @@ $fully_configured_providers = array();
 																	<div class="wrapper-trigger-value pt-2">
 																		<label class="input-group mb-3 validation-wrapper">
 																			<?php
-																			switch ( $field_config['type'] ) {
+																			switch ( $iconvertpr_field_config['type'] ) {
 																				case 'text':
 																					printf(
 																						'<input disabled type="text" class="form-control" name="fields[%1$s]" value="%2$s" placeholder="%3$s" %4$s>',
-																						esc_attr( $field ),
-																						esc_attr( isset( $field_config['value'] ) ? $field_config['value'] : '' ),
-																						esc_attr( $field_config['placeholder'] ),
-																						$is_required ? 'required' : ''
+																						esc_attr( $iconvertpr_field ),
+																						esc_attr( isset( $iconvertpr_field_config['value'] ) ? $iconvertpr_field_config['value'] : '' ),
+																						esc_attr( $iconvertpr_field_config['placeholder'] ),
+																						$iconvertpr_is_required ? 'required' : ''
 																					);
 																					break;
 																			}
 																			?>
 																		</label>
 																	</div>
-																	<?php if ( Arr::has( $field_config, 'description' ) ) : ?>
+																	<?php if ( Arr::has( $iconvertpr_field_config, 'description' ) ) : ?>
 																		<div class="wrapper-trigger-description">
-																			<p class="description small"><?php echo esc_html( $field_config['description'] ); ?></p>
+																			<p class="description small"><?php echo esc_html( $iconvertpr_field_config['description'] ); ?></p>
 																		</div>
 																	<?php endif; ?>
 																</div>
@@ -101,7 +101,7 @@ $fully_configured_providers = array();
 													</div>
 												
 													<div class="col col-auto iconvert-provider-actions" data-pro="required">
-														<button disabled type="button" class="ic-promo-button ic-promo-button-secondary inactive" data-action="test-connection" data-action-url="<?php echo esc_url( add_query_arg( 'provider', $provider, iconvertpr_generate_page_url( 'integrations.test_connection', array(), ICONVERTPR_PAGE_INTEGRATIONS ) ) ); ?>">
+														<button disabled type="button" class="ic-promo-button ic-promo-button-secondary inactive" data-action="test-connection" data-action-url="<?php echo esc_url( add_query_arg( 'provider', $iconvertpr_provider, iconvertpr_generate_page_url( 'integrations.test_connection', array(), ICONVERTPR_PAGE_INTEGRATIONS ) ) ); ?>">
 																<span class="spinner"></span>
 																<?php esc_html_e( 'Test Connection', 'iconvert-promoter' ); ?>
 														</button>

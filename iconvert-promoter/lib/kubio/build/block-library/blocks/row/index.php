@@ -2,6 +2,8 @@
 
 namespace KPromo\Blocks;
 
+defined( 'ABSPATH' ) || exit;
+
 use KPromo\Core\Blocks\BlockContainerBase;
 use KPromo\Core\LodashBasic;
 use KPromo\Core\Layout\LayoutHelper;

@@ -80,7 +80,7 @@ class PopupListService extends BasicCrud {
 			)
 		);
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the query is built from parts: every value goes through $wpdb->prepare(), the tables are $wpdb->prefix plus a constant name, LIMIT / ORDER BY come from buildLimit() / buildOrderBy(); the plugin's own tables, no core API or cache layer for them.
 		$posts = $wpdb->get_results( $sql );
 
 		return array(
@@ -102,7 +102,7 @@ class PopupListService extends BasicCrud {
 
 		$filter['search'] = isset( $filter['search'] ) ? $filter['search'] : '';
 
-		return $wpdb->get_var(
+		return $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- prepared, the stats table is $wpdb->prefix plus a constant name; the plugin's own table, no core API or cache layer for it.
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				"SELECT COUNT(p.id) FROM {$this->tablename} p

@@ -27,13 +27,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="ic-promo-tabs-wrapper">
 			<div class="ic-tabs">
 				<ul>
-					<?php foreach ( $tabs as $key => $tab ) : ?>
+					<?php foreach ( $tabs as $iconvertpr_key => $tab ) : ?>
 						<li>
 							<button class="tablinks 
 							<?php
-							if ( $key == 0 ) :
+							if ( $iconvertpr_key == 0 ) :
 								?>
-								active<?php endif; ?>" data-country="ic-tab-<?php echo esc_attr( $key ); ?>">
+								active<?php endif; ?>" data-country="ic-tab-<?php echo esc_attr( $iconvertpr_key ); ?>">
 								<p data-title="<?php echo esc_attr(); ?>"><?php echo esc_html( $tab['name'] ); ?></p>
 							</button>
 
@@ -43,8 +43,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div>
 
 			<div class="ic-tab-content-wrapper">
-				<?php foreach ( $tabs as $key => $tab ) : ?>
-					<div id="ic-tab-<?php echo esc_attr( $key ); ?>" class="ic-tab-content <?php echo $key === 0 ? 'active' : ''; ?>">
+				<?php foreach ( $tabs as $iconvertpr_key => $tab ) : ?>
+					<div id="ic-tab-<?php echo esc_attr( $iconvertpr_key ); ?>" class="ic-tab-content <?php echo $iconvertpr_key === 0 ? 'active' : ''; ?>">
 						<div class="ic-tab-content-inner">
 							<?php
 							// Render the content of the tab.

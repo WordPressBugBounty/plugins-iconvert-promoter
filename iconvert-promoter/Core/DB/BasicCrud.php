@@ -89,7 +89,7 @@ class BasicCrud {
 			}
 		}
 
-		$results = $wpdb->get_results(
+		$results = $wpdb->get_results( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the values go through $wpdb->prepare() above, the field names are fixed keys from the plugin's own callers, the table is $wpdb->prefix plus a constant name; the plugin's own table, no core API or cache layer for it.
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			"SELECT * FROM {$this->tablename} {$where_clause} LIMIT 1"
 		);
@@ -115,7 +115,7 @@ class BasicCrud {
 			}
 		}
 
-		return $this->wpdb->get_var(
+		return $this->wpdb->get_var( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- the values go through $wpdb->prepare() above, the field names are fixed keys from the plugin's own callers, the table is $wpdb->prefix plus a constant name; the plugin's own table, no core API or cache layer for it.
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			"SELECT COUNT(*) FROM {$this->tablename} {$where_clause}"
 		);

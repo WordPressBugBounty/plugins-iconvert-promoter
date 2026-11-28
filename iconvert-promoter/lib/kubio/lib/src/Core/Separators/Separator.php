@@ -2,7 +2,7 @@
 
 namespace KPromo\Core\Separators;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 use KPromo\Core\Element;
 use KPromo\Core\LodashBasic;
 use KPromo\Core\StyleManager\ParserUtils;

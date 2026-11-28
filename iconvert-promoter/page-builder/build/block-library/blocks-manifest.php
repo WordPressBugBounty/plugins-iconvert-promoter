@@ -3,23 +3,17 @@
 /** Kubio - automatically generated file **/
 
 return array(
-	'button-group' => array(
-		'classes' => array(
-			'CsPromoButtonGroupBlock'
-		),
-		'rel' => 'button-group/index.php'
-	),
-	'promopopup' => array(
-		'classes' => array(
-			'PromoPopupBlock'
-		),
-		'rel' => 'promopopup/index.php'
-	),
 	'countdown' => array(
 		'classes' => array(
 			'CountdownBlock'
 		),
 		'rel' => 'countdown/index.php'
+	),
+	'button-group' => array(
+		'classes' => array(
+			'CsPromoButtonGroupBlock'
+		),
+		'rel' => 'button-group/index.php'
 	),
 	'button' => array(
 		'classes' => array(
@@ -27,11 +21,11 @@ return array(
 		),
 		'rel' => 'button/index.php'
 	),
-	'subscribe' => array(
+	'promopopup' => array(
 		'classes' => array(
-			'SubscribeBlock'
+			'PromoPopupBlock'
 		),
-		'rel' => 'subscribe/index.php'
+		'rel' => 'promopopup/index.php'
 	),
 	'yes-no' => array(
 		'classes' => array(
@@ -51,12 +45,6 @@ return array(
 		),
 		'rel' => 'countdown/blocks/countdown-separator/index.php'
 	),
-	'promopopup-close' => array(
-		'classes' => array(
-			'PromoPopupCloseBlock'
-		),
-		'rel' => 'promopopup/blocks/promopopup-close/index.php'
-	),
 	'promopopup-overflow-container' => array(
 		'classes' => array(
 			'PromoPopupOverflowBlock'
@@ -68,5 +56,17 @@ return array(
 			'YesNoInnerBlock'
 		),
 		'rel' => 'yes-no/blocks/yes-no-inner/index.php'
+	),
+	'subscribe' => array(
+		'classes' => array(
+			'SubscribeBlock'
+		),
+		'rel' => 'subscribe/index.php'
+	),
+	'promopopup-close' => array(
+		'classes' => array(
+			'PromoPopupCloseBlock'
+		),
+		'rel' => 'promopopup/blocks/promopopup-close/index.php'
 	)
 );

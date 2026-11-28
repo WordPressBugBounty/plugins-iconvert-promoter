@@ -2,6 +2,8 @@
 
 namespace KPromo\Blocks;
 
+defined( 'ABSPATH' ) || exit;
+
 use KPromo\Core\Blocks\BlockContainerBase;
 use KPromo\Core\Registry;
 use KPromo\Core\Utils as GeneralUtils;
@@ -40,10 +42,15 @@ class ImageBlock extends BlockContainerBase {
 		$defaultImg               = GeneralUtils::getDefaultAssetsUrl( 'default-image.png' );
 		$src                      = $this->getAttribute( 'url' );
 		$src                      = $src ? $src : $defaultImg;
+		// The `url` attribute is set freely by whoever edits the block and never passes through WordPress' markup
+		// filtering, so the scheme is validated here rather than relying on the serializer's esc_attr()
+		// ( ported from Kubio 2.9.3, 1d7453378a ).
+		$src                      = GeneralUtils::escapeUrl( $src );
+		$src                      = $src ? $src : $defaultImg;
 		$outerClasses             = array( "size-$size_slug", $this->getAlignClasses( $align ) );
 		$map[ self::OUTER ]       = array( 'className' => $outerClasses );
 		$map[ self::IMAGE ]       = array(
-			'alt'       => $this->getAttribute( 'alt', '' ),
+			'alt'       => esc_attr( $this->getAttribute( 'alt', '' ) ),
 			'src'       => $src,
 			'className' => $imageClasses,
 		);

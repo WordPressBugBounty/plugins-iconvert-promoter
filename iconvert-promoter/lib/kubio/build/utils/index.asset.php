@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('kubio-editor-data', 'kubio-icons', 'lodash', 'react', 'wp-blocks', 'wp-components', 'wp-data', 'wp-element', 'wp-hooks', 'wp-i18n', 'wp-polyfill'), 'version' => 'b65b75445c33999882e0');
+<?php return array('dependencies' => array('kubio-editor-data', 'kubio-icons', 'lodash', 'react-jsx-runtime', 'wp-blocks', 'wp-components', 'wp-data', 'wp-element', 'wp-hooks', 'wp-i18n', 'wp-polyfill'), 'version' => '0c4aa34d986387a33217');

@@ -1,6 +1,6 @@
 <?php
 
-
+defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'iconvertpr_import_template_contents' ) ) {
 	/**

@@ -1,4 +1,5 @@
 {
+	"apiVersion": 3,
 	"name": "cspromo/promopopupclose",
 	"category": "kubio-components",
 	"title": "Close Popup Icon",

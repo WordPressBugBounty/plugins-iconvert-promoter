@@ -2,7 +2,9 @@
 
 namespace KPromo;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+defined( 'ABSPATH' ) || exit;
+
+use KPromo\Core\Arr;
 use KPromo\Core\Importer;
 use KPromo\Core\Utils;
 

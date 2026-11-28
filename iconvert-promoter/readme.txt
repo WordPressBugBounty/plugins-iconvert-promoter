@@ -2,10 +2,10 @@
 
 Contributors: ExtendThemes, iconvertpro  
 Tags: marketing, popup, ecommerce, lead-generation  
-Requires at least: 6.5  
-Tested up to: 7.1
+Requires at least: 7.0  
+Tested up to: 7.2
 Requires PHP: 7.4  
-Stable tag: 1.2.1  
+Stable tag: 1.3.0  
 License: GPLv3 or later  
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html  
 
@@ -110,6 +110,20 @@ Yes, all popup templates are responsive and optimized for mobile devices.
 == Changelog ==
 
 📝 **Changelog:**
+= 1.3.0 =
+- Added support for WordPress 7.2
+- The minimum required WordPress version is now 7.0
+- Security: fixed stored XSS issues in the image, video, shortcode and link handling, and in the SVG markup that was allowed in comments and profile fields
+- Security: the editor now loads preview links only from the site itself
+- Security: the typed text of animated headings is no longer read as HTML, video backgrounds play only http(s) URLs, and background image URLs are escaped
+- Fixed "Featured image if available" backgrounds on posts without a featured image: the chosen image is shown
+- Security: fixed a reflected XSS in the template preview; the template preview now requires an administrator and a valid nonce, and the campaign preview requires an administrator
+- Code hardening and escaping fixes from the WordPress.org Plugin Check
+- Fixed a PHP notice in the template preview of the video templates
+- Fixed redo in the popup editor on WordPress 7.2
+- Fixed the Custom HTML block in the popup editor
+- Fixed the plugin's database tables not being created when the plugin is activated with WP-CLI
+
 = 1.2.0 =
 - Added support for WordPress 7.1
 - Minor bug fixes

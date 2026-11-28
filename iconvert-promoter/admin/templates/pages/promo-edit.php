@@ -39,21 +39,21 @@ function iconvertpr_display_feature_requires_pro( $key = 'data-pro', $value = 'r
 }
 
 
-$has_desktop_active = isset( $post ) && isset( $displayConditions['devices'] ) && in_array( 'desktop', $displayConditions['devices'], true );
-$has_tablet_active  = isset( $post ) && isset( $displayConditions['devices'] ) && in_array( 'tablet', $displayConditions['devices'], true );
-$has_mobile_active  = isset( $post ) && isset( $displayConditions['devices'] ) && in_array( 'mobile', $displayConditions['devices'], true );
+$iconvertpr_has_desktop_active = isset( $post ) && isset( $displayConditions['devices'] ) && in_array( 'desktop', $displayConditions['devices'], true );
+$iconvertpr_has_tablet_active  = isset( $post ) && isset( $displayConditions['devices'] ) && in_array( 'tablet', $displayConditions['devices'], true );
+$iconvertpr_has_mobile_active  = isset( $post ) && isset( $displayConditions['devices'] ) && in_array( 'mobile', $displayConditions['devices'], true );
 
-$check_sts_direct         = ! isset( $displayConditions['specific-traffic-source'] ) || ( isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'direct' );
-$check_sts_google_organic = isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'google_organic';
-$check_sts_google_paid    = isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'google_paid';
-$check_sts_fb_organic     = isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'facebook_organic';
-$check_sts_fb_paied       = isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'facebook_paid';
-$check_sts_referal        = isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'referrer';
-$open_manually            = isset( $triggers['manually-open'] ) ? $triggers['manually-open'] : false;
+$iconvertpr_check_sts_direct         = ! isset( $displayConditions['specific-traffic-source'] ) || ( isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'direct' );
+$iconvertpr_check_sts_google_organic = isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'google_organic';
+$iconvertpr_check_sts_google_paid    = isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'google_paid';
+$iconvertpr_check_sts_fb_organic     = isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'facebook_organic';
+$iconvertpr_check_sts_fb_paied       = isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'facebook_paid';
+$iconvertpr_check_sts_referal        = isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'referrer';
+$iconvertpr_open_manually            = isset( $triggers['manually-open'] ) ? $triggers['manually-open'] : false;
 
-$specificTrafficSource = isset( $displayConditions['specific-traffic-source'] ) ? $displayConditions['specific-traffic-source'] : '';
-$specificUTMSource     = isset( $displayConditions['specific-utm'] ) ? $displayConditions['specific-utm'] : '';
-$popup_type            = isset( $metadata['popup_type'][0] ) ? $metadata['popup_type'][0] : '';
+$iconvertpr_specificTrafficSource = isset( $displayConditions['specific-traffic-source'] ) ? $displayConditions['specific-traffic-source'] : '';
+$iconvertpr_specificUTMSource     = isset( $displayConditions['specific-utm'] ) ? $displayConditions['specific-utm'] : '';
+$iconvertpr_popup_type            = isset( $metadata['popup_type'][0] ) ? $metadata['popup_type'][0] : '';
 
 global $iconvertpr_recurring_conditions;
 $iconvertpr_recurring_conditions = isset( $displayConditions['recurring'] ) ? $displayConditions['recurring'] : array(
@@ -124,7 +124,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 
 ?>
 <form action="#" id="promo-edit-form">
-	<input type="hidden" name="promo-type" value="<?php echo esc_attr( $popup_type ); ?>" data-settings="<?php echo esc_attr( wp_json_encode( $popupSettings ) ); ?>" />
+	<input type="hidden" name="promo-type" value="<?php echo esc_attr( $iconvertpr_popup_type ); ?>" data-settings="<?php echo esc_attr( wp_json_encode( $popupSettings ) ); ?>" />
 	<div class="d-flex flex-column flex-md-row promo-page-edit h-100">
 		<div class="d-flex flex-column sidebar-edit">
 			<div class="d-flex flex-column section-actions w-100 h-100">
@@ -144,7 +144,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 					</div>
 					<div class="action-edit-template align-content-center justify-content-center d-none d-lg-flex">
 						<a class="ic-promo-button ic-promo-button-primary" href="<?php echo esc_url( $popup['urls']['editor'] ); ?>"><?php esc_html_e( 'Edit content', 'iconvert-promoter' ); ?></a>
-						<a class="modal-change-template-popup ic-promo-button ic-promo-button-link" data-id="<?php echo esc_attr( $post->ID ); ?>" data-promo-type="<?php echo esc_attr( $popup_type ); ?>" href="#" <?php iconvertpr_display_feature_requires_pro( 'data-template-pro-preview', 'true' ); ?>><?php esc_html_e( 'Change template', 'iconvert-promoter' ); ?></a>
+						<a class="modal-change-template-popup ic-promo-button ic-promo-button-link" data-id="<?php echo esc_attr( $post->ID ); ?>" data-promo-type="<?php echo esc_attr( $iconvertpr_popup_type ); ?>" href="#" <?php iconvertpr_display_feature_requires_pro( 'data-template-pro-preview', 'true' ); ?>><?php esc_html_e( 'Change template', 'iconvert-promoter' ); ?></a>
 					</div>
 
 					<div class="promo-type-options">
@@ -153,12 +153,12 @@ function iconvertpr_promo_option_is_true( $val ) {
 							<h3><?php esc_html_e( 'Position', 'iconvert-promoter' ); ?></h3>
 							<div class="position-matrix-options">
 								<select name="toggle-options-position">
-									<?php foreach ( $centeringOptions as $option => $data ) : ?>
-										<option value="<?php echo esc_attr( $option ); ?>"
+									<?php foreach ( $centeringOptions as $iconvertpr_option => $iconvertpr_data ) : ?>
+										<option value="<?php echo esc_attr( $iconvertpr_option ); ?>"
 											<?php
-											if ( $option === $defaultAlign ) :
+											if ( $iconvertpr_option === $defaultAlign ) :
 												?>
-											selected="selected" <?php endif; ?> data-effects-sides="<?php echo esc_attr( wp_json_encode( $data['effects-sides'] ) ); ?>"><?php echo esc_html( $data['label'] ); ?></option>
+											selected="selected" <?php endif; ?> data-effects-sides="<?php echo esc_attr( wp_json_encode( $iconvertpr_data['effects-sides'] ) ); ?>"><?php echo esc_html( $iconvertpr_data['label'] ); ?></option>
 									<?php endforeach; ?>
 								</select>
 							</div>
@@ -182,13 +182,13 @@ function iconvertpr_promo_option_is_true( $val ) {
 							<div class="animations-in-options">
 								<h4><?php esc_html_e( 'Entrance animation', 'iconvert-promoter' ); ?></h4>
 								<select name="toggle-options-animation-in">
-									<?php foreach ( Promos::get_available_effects() as $effect ) : ?>
-										<?php if ( isset( $effect['value'] ) ) : ?>
-											<option value="<?php echo esc_attr( $effect['type'] ); ?>#<?php echo esc_attr( $effect['value'] ); ?>"><?php echo esc_html( $effect['label'] ); ?></option>
+									<?php foreach ( Promos::get_available_effects() as $iconvertpr_effect ) : ?>
+										<?php if ( isset( $iconvertpr_effect['value'] ) ) : ?>
+											<option value="<?php echo esc_attr( $iconvertpr_effect['type'] ); ?>#<?php echo esc_attr( $iconvertpr_effect['value'] ); ?>"><?php echo esc_html( $iconvertpr_effect['label'] ); ?></option>
 										<?php else : ?>
-											<optgroup label="<?php echo esc_attr( $effect['label'] ); ?>">
-												<?php foreach ( $effect['in'] as $animation => $effectLabel ) : ?>
-													<option value="<?php echo esc_attr( $effect['type'] ); ?>#<?php echo esc_attr( $animation ); ?>"><?php echo esc_html( $effectLabel ); ?></option>
+											<optgroup label="<?php echo esc_attr( $iconvertpr_effect['label'] ); ?>">
+												<?php foreach ( $iconvertpr_effect['in'] as $iconvertpr_animation => $iconvertpr_effectLabel ) : ?>
+													<option value="<?php echo esc_attr( $iconvertpr_effect['type'] ); ?>#<?php echo esc_attr( $iconvertpr_animation ); ?>"><?php echo esc_html( $iconvertpr_effectLabel ); ?></option>
 												<?php endforeach; ?>
 											</optgroup>
 										<?php endif; ?>
@@ -198,13 +198,13 @@ function iconvertpr_promo_option_is_true( $val ) {
 							<div class="animations-out-options">
 								<h4><?php esc_html_e( 'Exit animation', 'iconvert-promoter' ); ?></h4>
 								<select name="toggle-options-animation-out">
-									<?php foreach ( Promos::get_available_effects() as $effect ) : ?>
-										<?php if ( isset( $effect['value'] ) ) : ?>
-											<option value="<?php echo esc_attr( $effect['type'] ); ?>#<?php echo esc_attr( $effect['value'] ); ?>"><?php echo esc_html( $effect['label'] ); ?></option>
+									<?php foreach ( Promos::get_available_effects() as $iconvertpr_effect ) : ?>
+										<?php if ( isset( $iconvertpr_effect['value'] ) ) : ?>
+											<option value="<?php echo esc_attr( $iconvertpr_effect['type'] ); ?>#<?php echo esc_attr( $iconvertpr_effect['value'] ); ?>"><?php echo esc_html( $iconvertpr_effect['label'] ); ?></option>
 										<?php else : ?>
-											<optgroup label="<?php echo esc_attr( $effect['label'] ); ?>">
-												<?php foreach ( $effect['out'] as $animation => $effectLabel ) : ?>
-													<option value="<?php echo esc_attr( $effect['type'] ); ?>#<?php echo esc_attr( $animation ); ?>"><?php echo esc_html( $effectLabel ); ?></option>
+											<optgroup label="<?php echo esc_attr( $iconvertpr_effect['label'] ); ?>">
+												<?php foreach ( $iconvertpr_effect['out'] as $iconvertpr_animation => $iconvertpr_effectLabel ) : ?>
+													<option value="<?php echo esc_attr( $iconvertpr_effect['type'] ); ?>#<?php echo esc_attr( $iconvertpr_animation ); ?>"><?php echo esc_html( $iconvertpr_effectLabel ); ?></option>
 												<?php endforeach; ?>
 											</optgroup>
 										<?php endif; ?>
@@ -593,7 +593,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 																		<input type="checkbox" class="switch-input optrix-at-least-one" name="switch_manually_open" id="switch_manually_open"
 																			<?php
 																			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-																			echo ( iconvertpr_promo_option_is_true( $open_manually ) ? 'checked="checked"' : '' );
+																			echo ( iconvertpr_promo_option_is_true( $iconvertpr_open_manually ) ? 'checked="checked"' : '' );
 																			?>
 																			/>
 																		<span class="cs-active-slider"></span>
@@ -756,10 +756,10 @@ function iconvertpr_promo_option_is_true( $val ) {
 																<div class="col-12">
 																	<label class="input-group wrapper-select2">
 																		<select class="select2-dropdown" name="new-returning">
-																			<?php $visitor_type = isset( $triggers['new-returning'][0] ) ? $triggers['new-returning'][0] : 'all'; ?>
-																			<option value="all" <?php echo $visitor_type === 'all' ? 'selected="selected"' : ''; ?>><?php esc_html_e( 'All visitors', 'iconvert-promoter' ); ?></option>
-																			<option value="new" <?php echo $visitor_type === 'new' ? 'selected="selected"' : ''; ?>><?php esc_html_e( 'New visitors', 'iconvert-promoter' ); ?></option>
-																			<option value="returning" <?php echo $visitor_type === 'returning' ? 'selected="selected"' : ''; ?>><?php esc_html_e( 'Returning visitors', 'iconvert-promoter' ); ?></option>
+																			<?php $iconvertpr_visitor_type = isset( $triggers['new-returning'][0] ) ? $triggers['new-returning'][0] : 'all'; ?>
+																			<option value="all" <?php echo $iconvertpr_visitor_type === 'all' ? 'selected="selected"' : ''; ?>><?php esc_html_e( 'All visitors', 'iconvert-promoter' ); ?></option>
+																			<option value="new" <?php echo $iconvertpr_visitor_type === 'new' ? 'selected="selected"' : ''; ?>><?php esc_html_e( 'New visitors', 'iconvert-promoter' ); ?></option>
+																			<option value="returning" <?php echo $iconvertpr_visitor_type === 'returning' ? 'selected="selected"' : ''; ?>><?php esc_html_e( 'Returning visitors', 'iconvert-promoter' ); ?></option>
 																		</select>
 																	</label>
 																</div>
@@ -1134,17 +1134,17 @@ function iconvertpr_promo_option_is_true( $val ) {
 													<div class="subsection-title item-label"><?php esc_html_e( 'Location Service', 'iconvert-promoter' ); ?></div>
 													<div class="wrapper-display-condition-value">
 														<label class="input-group mb-0 wrapper-select2">
-															<?php $location_service = isset( $triggers['location'][2] ) ? $triggers['location'][2] : 'iconvert'; ?>
+															<?php $iconvertpr_location_service = isset( $triggers['location'][2] ) ? $triggers['location'][2] : 'iconvert'; ?>
 															<select class="select2-dropdown" name="location-service">
-																<option value="browser" <?php echo ( $location_service === 'browser' ? 'selected="selected"' : '' ); ?>>
+																<option value="browser" <?php echo ( $iconvertpr_location_service === 'browser' ? 'selected="selected"' : '' ); ?>>
 																	<?php esc_html_e( 'Browser Geolocation - Requires user permission', 'iconvert-promoter' ); ?>
 																</option>
 																<?php if ( defined( 'ICONVERTPR_ENABLE_BEACONDB' ) && ICONVERTPR_ENABLE_BEACONDB ) : ?>
-																	<option value="beacondb" <?php echo ( $location_service === 'beacondb' ? 'selected="selected"' : '' ); ?>>
+																	<option value="beacondb" <?php echo ( $iconvertpr_location_service === 'beacondb' ? 'selected="selected"' : '' ); ?>>
 																		<?php esc_html_e( 'Beacondb.net - Public domain geolocation database', 'iconvert-promoter' ); ?>
 																	</option>
 																<?php endif; ?>
-																<option value="iconvert" <?php echo ( $location_service === 'iconvert' ? 'selected="selected"' : '' ); ?>>
+																<option value="iconvert" <?php echo ( $iconvertpr_location_service === 'iconvert' ? 'selected="selected"' : '' ); ?>>
 																	<?php esc_html_e( 'iConvert Geolocation Service', 'iconvert-promoter' ); ?>
 																</option>
 															</select>
@@ -1181,7 +1181,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 																	<input type="checkbox" class="switch-input" name="switch_arriving_from_source" id="switch_arriving_from_source"
 																		<?php
 																		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-																		echo ( iconvertpr_promo_option_is_true( $specificTrafficSource ) ? 'checked="checked"' : '' );
+																		echo ( iconvertpr_promo_option_is_true( $iconvertpr_specificTrafficSource ) ? 'checked="checked"' : '' );
 																		?>
 																		/>
 																	<span class="cs-active-slider"></span>
@@ -1194,22 +1194,22 @@ function iconvertpr_promo_option_is_true( $val ) {
 															<div class="col-12">
 																<label class="input-group mb-3 wrapper-select2">
 																	<select class="select2-dropdown" name="select_arriving_from_source">
-																		<option value="direct" <?php echo ( $check_sts_direct ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Direct', 'iconvert-promoter' ); ?>
+																		<option value="direct" <?php echo ( $iconvertpr_check_sts_direct ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Direct', 'iconvert-promoter' ); ?>
 																		</option>
-																		<option value="google_organic" <?php echo ( $check_sts_google_organic ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Google (organic)', 'iconvert-promoter' ); ?>
+																		<option value="google_organic" <?php echo ( $iconvertpr_check_sts_google_organic ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Google (organic)', 'iconvert-promoter' ); ?>
 																		</option>
-																		<option value="google_paid" <?php echo ( $check_sts_google_paid ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Google (paid)', 'iconvert-promoter' ); ?>
+																		<option value="google_paid" <?php echo ( $iconvertpr_check_sts_google_paid ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Google (paid)', 'iconvert-promoter' ); ?>
 																		</option>
-																		<option value="facebook_organic" <?php echo ( $check_sts_fb_organic ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Facebook (organic)', 'iconvert-promoter' ); ?>
+																		<option value="facebook_organic" <?php echo ( $iconvertpr_check_sts_fb_organic ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Facebook (organic)', 'iconvert-promoter' ); ?>
 																		</option>
-																		<option value="facebook_paid" <?php echo ( $check_sts_fb_paied ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Facebook (paid)', 'iconvert-promoter' ); ?>
+																		<option value="facebook_paid" <?php echo ( $iconvertpr_check_sts_fb_paied ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Facebook (paid)', 'iconvert-promoter' ); ?>
 																		</option>
-																		<option value="referrer" <?php echo ( $check_sts_referal ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Referrer', 'iconvert-promoter' ); ?>
+																		<option value="referrer" <?php echo ( $iconvertpr_check_sts_referal ? 'selected="selected"' : '' ); ?>><?php esc_html_e( 'Referrer', 'iconvert-promoter' ); ?>
 																		</option>
 																	</select>
 																</label>
 															</div>
-															<div class="box-referrer-value col-12" style="<?php echo ( ( ( isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'referrer' ) || ! $check_sts_referal ) ? 'display: none' : '' ); ?>">
+															<div class="box-referrer-value col-12" style="<?php echo ( ( ( isset( $displayConditions['specific-traffic-source'] ) && $displayConditions['specific-traffic-source'][0] === 'referrer' ) || ! $iconvertpr_check_sts_referal ) ? 'display: none' : '' ); ?>">
 																<label class="align-items-center d-flex input-group mb-3 validation-wrapper">
 																	<input type="text" class="" required disabled="disabled" data-text-validation="<?php esc_attr_e( 'When arriving from a specific traffic source referrer is required.', 'iconvert-promoter' ); ?>" name="referrer_value" id="referrer_value" value="<?php echo ( isset( $displayConditions['specific-traffic-source'][1] ) ? esc_attr( $displayConditions['specific-traffic-source'][1] ) : '' ); ?>" />
 																	<i class="dashicons-before dashicons-editor-help ml-2" data-bs-toggle="tooltip" data-placement="top" title="<?php esc_html_e( "If caching is detected, the script will compare only the domain part. In all instances, we strongly recommend that you thoroughly test your campaign's functionality when configuring referrer detection", 'iconvert-promoter' ); ?>"></i>
@@ -1238,7 +1238,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 																			<input type="checkbox" class="switch-input" name="switch_arriving_from_utm" id="switch_arriving_from_utm"
 																				<?php
 																				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-																				echo ( iconvertpr_promo_option_is_true( $specificUTMSource ) ? 'checked="checked"' : '' );
+																				echo ( iconvertpr_promo_option_is_true( $iconvertpr_specificUTMSource ) ? 'checked="checked"' : '' );
 																				?>
 																				/>
 																			<span class="cs-active-slider"></span>
@@ -1253,7 +1253,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 														<div class="col-lg-6 col-xl-4 subsection">
 
 															<div class="wrapper-trigger-value pt-2">
-																<?php $disp_cond_value = isset( $displayConditions['specific-utm'][0] ) ? $displayConditions['specific-utm'][0] : ''; ?>
+																<?php $iconvertpr_disp_cond_value = isset( $displayConditions['specific-utm'][0] ) ? $displayConditions['specific-utm'][0] : ''; ?>
 																<label class="input-group validation-wrapper">
 																	<div class="input-group-prepend">
 																		<span class="input-group-text"><?php esc_html_e( 'Source', 'iconvert-promoter' ); ?></span>
@@ -1261,7 +1261,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 																	<input
 																		type="text"
 																		class="form-control"
-																		name="arriving_from_utm_source" id="arriving_from_utm_source" value="<?php echo esc_attr( $disp_cond_value ); ?>" />
+																		name="arriving_from_utm_source" id="arriving_from_utm_source" value="<?php echo esc_attr( $iconvertpr_disp_cond_value ); ?>" />
 																</label>
 															</div>
 
@@ -1269,7 +1269,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 														<div class="col-lg-6 col-xl-4 subsection">
 
 															<div class="wrapper-trigger-value pt-2">
-																<?php $disp_cond_value = isset( $displayConditions['specific-utm'][1] ) ? $displayConditions['specific-utm'][1] : ''; ?>
+																<?php $iconvertpr_disp_cond_value = isset( $displayConditions['specific-utm'][1] ) ? $displayConditions['specific-utm'][1] : ''; ?>
 																<label class="input-group validation-wrapper">
 																	<div class="input-group-prepend">
 																		<span class="input-group-text"><?php esc_html_e( 'Medium', 'iconvert-promoter' ); ?></span>
@@ -1277,14 +1277,14 @@ function iconvertpr_promo_option_is_true( $val ) {
 																	<input
 																		type="text"
 																		class="form-control"
-																		name="arriving_from_utm_medium" id="arriving_from_utm_medium" value="<?php echo esc_attr( $disp_cond_value ); ?>" />
+																		name="arriving_from_utm_medium" id="arriving_from_utm_medium" value="<?php echo esc_attr( $iconvertpr_disp_cond_value ); ?>" />
 																</label>
 															</div>
 														</div>
 														<div class="col-lg-6 col-xl-4 subsection">
 
 															<div class="wrapper-trigger-value pt-2">
-																<?php $disp_cond_value = isset( $displayConditions['specific-utm'][2] ) ? $displayConditions['specific-utm'][2] : ''; ?>
+																<?php $iconvertpr_disp_cond_value = isset( $displayConditions['specific-utm'][2] ) ? $displayConditions['specific-utm'][2] : ''; ?>
 																<label class="input-group validation-wrapper">
 																	<div class="input-group-prepend">
 																		<span class="input-group-text"><?php esc_html_e( 'Campaign', 'iconvert-promoter' ); ?></span>
@@ -1292,7 +1292,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 																	<input
 																		type="text"
 																		class="form-control"
-																		name="arriving_from_utm_campaign" id="arriving_from_utm_campaign" value="<?php echo esc_attr( $disp_cond_value ); ?>" />
+																		name="arriving_from_utm_campaign" id="arriving_from_utm_campaign" value="<?php echo esc_attr( $iconvertpr_disp_cond_value ); ?>" />
 																</label>
 															</div>
 														</div>
@@ -1301,7 +1301,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 														<div class="col-lg-6 col-xl-4 subsection">
 
 															<div class="wrapper-trigger-value pt-2">
-																<?php $disp_cond_value = isset( $displayConditions['specific-utm'][3] ) ? $displayConditions['specific-utm'][3] : ''; ?>
+																<?php $iconvertpr_disp_cond_value = isset( $displayConditions['specific-utm'][3] ) ? $displayConditions['specific-utm'][3] : ''; ?>
 																<label class="input-group validation-wrapper">
 																	<div class="input-group-prepend">
 																		<span class="input-group-text"><?php esc_html_e( 'Term', 'iconvert-promoter' ); ?></span>
@@ -1309,14 +1309,14 @@ function iconvertpr_promo_option_is_true( $val ) {
 																	<input
 																		type="text"
 																		class="form-control"
-																		name="arriving_from_utm_term" id="arriving_from_utm_term" value="<?php echo esc_attr( $disp_cond_value ); ?>" />
+																		name="arriving_from_utm_term" id="arriving_from_utm_term" value="<?php echo esc_attr( $iconvertpr_disp_cond_value ); ?>" />
 																</label>
 															</div>
 														</div>
 														<div class="col-lg-6 col-xl-4 subsection">
 
 															<div class="wrapper-trigger-value pt-2">
-																<?php $disp_cond_value = isset( $displayConditions['specific-utm'][4] ) ? $displayConditions['specific-utm'][4] : ''; ?>
+																<?php $iconvertpr_disp_cond_value = isset( $displayConditions['specific-utm'][4] ) ? $displayConditions['specific-utm'][4] : ''; ?>
 																<label class="input-group validation-wrapper">
 																	<div class="input-group-prepend">
 																		<span class="input-group-text"><?php esc_html_e( 'Content', 'iconvert-promoter' ); ?></span>
@@ -1324,7 +1324,7 @@ function iconvertpr_promo_option_is_true( $val ) {
 																	<input
 																		type="text"
 																		class="form-control"
-																		name="arriving_from_utm_content" id="arriving_from_utm_content" value="<?php echo esc_attr( $disp_cond_value ); ?>" />
+																		name="arriving_from_utm_content" id="arriving_from_utm_content" value="<?php echo esc_attr( $iconvertpr_disp_cond_value ); ?>" />
 																</label>
 															</div>
 														</div>
@@ -1533,22 +1533,22 @@ function iconvertpr_promo_option_is_true( $val ) {
 													<div class="d-flex flex-row justify-content-between">
 														<div class="subsection-title py-2 item-label specific-devices"><?php esc_html_e( 'Enable on', 'iconvert-promoter' ); ?></div>
 														<div class="d-flex justify-content-around validate-at-least-one" data-text-validation="<?php esc_attr_e( 'At least one device must be selected.', 'iconvert-promoter' ); ?>">
-															<div class="container-specific-device <?php echo $has_desktop_active ? 'active' : ''; ?>">
+															<div class="container-specific-device <?php echo $iconvertpr_has_desktop_active ? 'active' : ''; ?>">
 																<label class="d-block">
 																	<span class="cs-device-icon"><i class="bi bi-laptop primary"></i></span>
-																	<input type="checkbox" class="switch-input" name="switch_device_desktop" id="switch_device_desktop" <?php echo $has_desktop_active ? 'checked="checked"' : ''; ?> />
+																	<input type="checkbox" class="switch-input" name="switch_device_desktop" id="switch_device_desktop" <?php echo $iconvertpr_has_desktop_active ? 'checked="checked"' : ''; ?> />
 																</label>
 															</div>
-															<div class="container-specific-device <?php echo $has_tablet_active ? 'active' : ''; ?>">
+															<div class="container-specific-device <?php echo $iconvertpr_has_tablet_active ? 'active' : ''; ?>">
 																<label class="d-block">
 																	<span class="cs-device-icon"><i class="bi bi-tablet primary"></i></span>
-																	<input type="checkbox" class="switch-input" name="switch_device_tablet" id="switch_device_tablet" <?php echo $has_tablet_active ? 'checked="checked"' : ''; ?> />
+																	<input type="checkbox" class="switch-input" name="switch_device_tablet" id="switch_device_tablet" <?php echo $iconvertpr_has_tablet_active ? 'checked="checked"' : ''; ?> />
 																</label>
 															</div>
-															<div class="container-specific-device <?php echo $has_mobile_active ? 'active' : ''; ?>">
+															<div class="container-specific-device <?php echo $iconvertpr_has_mobile_active ? 'active' : ''; ?>">
 																<label class="d-block">
 																	<span class="cs-device-icon"><i class="bi bi-phone primary"></i></span>
-																	<input type="checkbox" class="switch-input" name="switch_device_mobile" id="switch_device_mobile" <?php echo $has_mobile_active ? 'checked="checked"' : ''; ?> />
+																	<input type="checkbox" class="switch-input" name="switch_device_mobile" id="switch_device_mobile" <?php echo $iconvertpr_has_mobile_active ? 'checked="checked"' : ''; ?> />
 																</label>
 															</div>
 														</div>
@@ -1573,12 +1573,12 @@ function iconvertpr_promo_option_is_true( $val ) {
 									<div class="container-fluid">
 										<div class="row">
 											<div class="col-lg-8 col-xl-4 subsection">
-												<?php foreach ( $hcLoggedUsers as $hcLoggedUser ) : ?>
+												<?php foreach ( $hcLoggedUsers as $iconvertpr_hcLoggedUser ) : ?>
 													<div class="trigger element"
-														data-trigger="<?php echo esc_attr( $hcLoggedUser['label'] ); ?>"
-														data-trigger="on <?php echo esc_attr( $hcLoggedUser['label'] ); ?>"
+														data-trigger="<?php echo esc_attr( $iconvertpr_hcLoggedUser['label'] ); ?>"
+														data-trigger="on <?php echo esc_attr( $iconvertpr_hcLoggedUser['label'] ); ?>"
 														<?php
-														if ( $hcLoggedUser['isPro'] ) {
+														if ( $iconvertpr_hcLoggedUser['isPro'] ) {
 															iconvertpr_display_feature_requires_pro();
 														}
 														?>
@@ -1586,11 +1586,11 @@ function iconvertpr_promo_option_is_true( $val ) {
 														<div class="wrapper-trigger-switch">
 															<div class="d-flex flex-row justify-content-between">
 																<div class="d-flex flex-wrap align-items-center">
-																	<span class="switch_label item-label"><?php echo esc_html( $hcLoggedUser['label'] ); ?></span>
+																	<span class="switch_label item-label"><?php echo esc_html( $iconvertpr_hcLoggedUser['label'] ); ?></span>
 																</div>
 																<div class="d-flex align-items-center">
 																	<label class="cs-switch-small cs-toggle-status">
-																		<input type="checkbox" class="switch-input" data-checkbox-group="hide-user" value="<?php echo esc_attr( $hcLoggedUser['role'] ); ?>" name="<?php echo esc_attr( $hcLoggedUser['input_name'] ); ?>" id="<?php echo esc_attr( $hcLoggedUser['input_name'] ); ?>" <?php echo ( isset( $displayConditions['cs-roles'] ) && in_array( $hcLoggedUser['role'], $displayConditions['cs-roles'] ) ) ? 'checked="checked"' : ''; ?> />
+																		<input type="checkbox" class="switch-input" data-checkbox-group="hide-user" value="<?php echo esc_attr( $iconvertpr_hcLoggedUser['role'] ); ?>" name="<?php echo esc_attr( $iconvertpr_hcLoggedUser['input_name'] ); ?>" id="<?php echo esc_attr( $iconvertpr_hcLoggedUser['input_name'] ); ?>" <?php echo ( isset( $displayConditions['cs-roles'] ) && in_array( $iconvertpr_hcLoggedUser['role'], $displayConditions['cs-roles'] ) ) ? 'checked="checked"' : ''; ?> />
 																		<span class="cs-active-slider"></span>
 																	</label>
 																</div>

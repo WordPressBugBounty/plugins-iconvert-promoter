@@ -1,7 +1,9 @@
 <?php
 
 namespace KPromo;
-use IlluminateAgnostic\Arr\Support\Arr;
+
+defined( 'ABSPATH' ) || exit;
+use KPromo\Core\Arr;
 use KPromo\Core\Utils;
 
 add_action(

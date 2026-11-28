@@ -92,7 +92,7 @@ class EmailListsService extends BasicCrud {
 		$promo_subscriber_list_table = $this->buildTableName( 'promo_subscriber_list' );
 		$promo_subscribers_table     = $this->buildTableName( 'promo_subscribers' );
 
-		$records = $wpdb->get_row(
+		$records = $wpdb->get_row( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- prepared, the tables are $wpdb->prefix plus a constant name; the plugin's own table, no core API or cache layer for it.
 			$wpdb->prepare(
 				// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				"SELECT subscribers.email FROM {$promo_subscriber_list_table} cl
@@ -194,7 +194,7 @@ class EmailListsService extends BasicCrud {
 				// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 				$this->buildLimit( $numOfRecords, $paged );
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- the query is built from parts: every value goes through $wpdb->prepare(), the tables are $wpdb->prefix plus a constant name, LIMIT / ORDER BY come from buildLimit() / buildOrderBy(); the plugin's own tables, no core API or cache layer for them.
 		$records = $wpdb->get_results( $sql );
 
 		return array(
@@ -267,7 +267,7 @@ class EmailListsService extends BasicCrud {
 	public function unsubscribeContact( $contact_id, $list_id ) {
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$sql = $this->wpdb->prepare( 'DELETE FROM ' . $this->buildTableName( 'promo_subscriber_list' ) . ' WHERE subscriber_id = %d AND list_id = %d LIMIT 1', array( $contact_id, $list_id ) );
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- prepared, the table is $wpdb->prefix plus a constant name; the plugin's own table, no core API or cache layer for it.
 		$this->wpdb->query( $sql );
 
 		return true;

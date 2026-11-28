@@ -2,6 +2,8 @@
 
 namespace KPromo;
 
+defined( 'ABSPATH' ) || exit;
+
 
 use KPromo\GoogleFontsLocalLoader;
 
@@ -21,7 +23,7 @@ require_once __DIR__ . '/kubio-editor.php';
 
 
 
-function kubio_get_iframe_loader( $props = array() ) {
+function kubio_get_iframe_loader_params( $props = array() ) {
 	$params = array_merge(
 		array(
 			'color'    => '',
@@ -38,11 +40,23 @@ function kubio_get_iframe_loader( $props = array() ) {
 			$params[ $key ] = urlencode( $value );
 		}
 	}
-	$query_params = $params;
-	unset( $query_params['url'] );
-	$url = add_query_arg( $params, $params['url'] );
 
-	return sprintf( '<iframe style="border:none;pointer-events:none;user-select:none;display:block" allowtransparency="true" width="%2$s" height="%2$s" src="%1$s"></iframe>', $url, $params['size'] );
+	return array(
+		'url'  => add_query_arg( $params, $params['url'] ),
+		'size' => $params['size'],
+	);
+}
+
+function kubio_get_iframe_loader( $props = array() ) {
+	$loader = kubio_get_iframe_loader_params( $props );
+
+	return sprintf( '<iframe style="border:none;pointer-events:none;user-select:none;display:block" allowtransparency="true" width="%2$s" height="%2$s" src="%1$s"></iframe>', esc_url( $loader['url'] ), esc_attr( $loader['size'] ) );
+}
+
+function kubio_the_iframe_loader( $props = array() ) {
+	$loader = kubio_get_iframe_loader_params( $props );
+
+	printf( '<iframe style="border:none;pointer-events:none;user-select:none;display:block" allowtransparency="true" width="%2$s" height="%2$s" src="%1$s"></iframe>', esc_url( $loader['url'] ), esc_attr( $loader['size'] ) );
 }
 
 

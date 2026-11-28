@@ -1,6 +1,8 @@
 <?php
 namespace KPromo;
-use IlluminateAgnostic\Arr\Support\Arr;
+
+defined( 'ABSPATH' ) || exit;
+use KPromo\Core\Arr;
 use KPromo\Core\Utils;
 
 add_action(
@@ -51,8 +53,7 @@ add_action(
 				'orderBy'     => strtolower( get_query_var( 'orderBy', 'date' ) ),
 				'author'      => get_query_var( 'author', 0 ),
 				'search'      => get_query_var( 's', '' ),
-				/** phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude */
-				'exclude'     => get_query_var( 'post__not_in', array() ),
+				'exclude'     => get_query_var( 'post__not_in', array() ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- the query block passes the exclusions the user set.
 				'sticky'      => '',
 				'perPage'     => intval( get_option( 'posts_per_page', 10 ) ),
 			);

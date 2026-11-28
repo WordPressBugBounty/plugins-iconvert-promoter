@@ -5,7 +5,7 @@ namespace KPromo\Core\StyleManager;
 
 
 use KPromo\Core\LodashBasic;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 use function implode;
 use function is_array;
 use function is_string;

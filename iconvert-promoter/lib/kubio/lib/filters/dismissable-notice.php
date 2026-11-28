@@ -2,7 +2,7 @@
 
 namespace KPromo;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 use KPromo\Core\Utils;
 
 /**

@@ -2,7 +2,7 @@
 
 namespace CSPromo\Core\Frontend\Actions\Helpers\DisplayConditions;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 
 class DateTimeCheck {
 	public $id;

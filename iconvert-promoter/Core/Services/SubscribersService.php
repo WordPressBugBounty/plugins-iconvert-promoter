@@ -46,7 +46,7 @@ class SubscribersService extends BasicCrud {
 		 */
 		global $wpdb;
 
-		return $wpdb->insert(
+		return $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- the plugin's own table, no core API or cache layer for it.
 			$this->buildTableName( 'promo_subscriber_list' ),
 			array(
 				'subscriber_id' => $contactID,
@@ -79,7 +79,7 @@ class SubscribersService extends BasicCrud {
 		$limit = $this->buildLimit( $records_no, $paged );
 		$order = $this->buildOrderBy( 'contacts.email', 'ASC' );
 
-		$records = $wpdb->get_results(
+		$records = $wpdb->get_results( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the query is built from parts: every value goes through $wpdb->prepare(), the tables are $wpdb->prefix plus a constant name, LIMIT / ORDER BY come from buildLimit() / buildOrderBy(); the plugin's own tables, no core API or cache layer for them.
 			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			"SELECT contacts.*
                 FROM {$subscriber_list_table} cl
@@ -127,10 +127,10 @@ class SubscribersService extends BasicCrud {
 
 		$limit = $this->buildLimit( $records_no, $paged );
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the query is built from parts: every value goes through $wpdb->prepare(), the tables are $wpdb->prefix plus a constant name, LIMIT / ORDER BY come from buildLimit() / buildOrderBy(); the plugin's own tables, no core API or cache layer for them.
 		$records = $this->wpdb->get_results( "SELECT contacts.* {$sql_filter} ORDER BY created_at ASC {$limit}" );
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the query is built from parts: every value goes through $wpdb->prepare(), the tables are $wpdb->prefix plus a constant name, LIMIT / ORDER BY come from buildLimit() / buildOrderBy(); the plugin's own tables, no core API or cache layer for them.
 		$total = $this->wpdb->get_var( "SELECT COUNT(contacts.id) as total {$sql_filter}" );
 
 		return array(
@@ -142,7 +142,7 @@ class SubscribersService extends BasicCrud {
 	public function getLists( $contactID ) {
 		global $wpdb;
 
-		$records = $wpdb->get_results(
+		$records = $wpdb->get_results( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no user input, the tables are $wpdb->prefix plus a constant name; the plugin's own table, no core API or cache layer for it.
 			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 			$wpdb->prepare(
 				// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -183,7 +183,7 @@ class SubscribersService extends BasicCrud {
 			$where .= $wpdb->prepare( ' AND contacts.email LIKE %s', '%' . $wpdb->esc_like( $search ) . '%' );
 		}
 
-		$total = $wpdb->get_var(
+		$total = $wpdb->get_var( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the query is built from parts: every value goes through $wpdb->prepare(), the tables are $wpdb->prefix plus a constant name, LIMIT / ORDER BY come from buildLimit() / buildOrderBy(); the plugin's own tables, no core API or cache layer for them.
 			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			"SELECT COUNT(contacts.id) as total
 			FROM {$subscriber_list_table} cl
@@ -216,7 +216,7 @@ class SubscribersService extends BasicCrud {
 			 */
 			global $wpdb;
 
-			$wpdb->delete(
+			$wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, no core API or cache layer for it.
 				$this->tablename,
 				array(
 					'id' => $post_id,
@@ -255,7 +255,7 @@ class SubscribersService extends BasicCrud {
 		/* @global \wpdb $wpdb */
 		global $wpdb;
 
-		$del = $wpdb->delete(
+		$del = $wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, no core API or cache layer for it.
 			$this->tablename,
 			array( 'id' => $post_id ),
 			array( '%d' )
@@ -279,7 +279,7 @@ class SubscribersService extends BasicCrud {
 			$this->deleteFromMarketingProviders( $post_id, $list_id );
 		}
 
-		$deleted = $wpdb->delete(
+		$deleted = $wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, no core API or cache layer for it.
 			$this->buildTableName( 'promo_subscriber_list' ),
 			array(
 				'subscriber_id' => $post_id,
@@ -303,7 +303,7 @@ class SubscribersService extends BasicCrud {
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$sql = $wpdb->prepare( $sql, $id );
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- prepared, the tables are $wpdb->prefix plus a constant name; the plugin's own table, no core API or cache layer for it.
 		$lists_data = $wpdb->get_results( $sql );
 
 		if ( $list_id ) {
@@ -334,7 +334,7 @@ class SubscribersService extends BasicCrud {
 				$list->provider,
 				$list->provider_list
 			);
-			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- prepared, the table is $wpdb->prefix plus a constant name; the plugin's own table, no core API or cache layer for it.
 			$wpdb->query( $sql );
 		}
 	}

@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react', 'wp-polyfill', 'wp-primitives'), 'version' => '5d92972613a1e69c196a');
+<?php return array('dependencies' => array('react-jsx-runtime', 'wp-polyfill', 'wp-primitives'), 'version' => '52b2e9e29fbf5f4a4317');

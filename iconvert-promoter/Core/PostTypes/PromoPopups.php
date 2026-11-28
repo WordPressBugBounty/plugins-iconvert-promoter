@@ -20,8 +20,8 @@ class PromoPopups {
 			'numberposts'  => -1,
 			'orderby'      => 'title',
 			'order'        => 'ASC',
-			'meta_key'     => 'popup_type',
-			'meta_value'   => 'inline-promotion-bar',
+			'meta_key'     => 'popup_type', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- the plugin's own post type, a handful of rows.
+			'meta_value'   => 'inline-promotion-bar', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- the plugin's own post type, a handful of rows.
 			'meta_compare' => '!=',
 		);
 

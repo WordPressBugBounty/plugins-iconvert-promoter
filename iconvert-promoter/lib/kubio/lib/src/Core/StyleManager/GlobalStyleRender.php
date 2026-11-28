@@ -2,7 +2,7 @@
 
 namespace KPromo\Core\StyleManager;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 use KPromo\Config;
 use KPromo\Core\Blocks\DataHelper;
 use KPromo\Core\LodashBasic;

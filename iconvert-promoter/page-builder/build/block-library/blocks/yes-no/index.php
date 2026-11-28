@@ -2,7 +2,9 @@
 
 namespace KPromo\Blocks;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+defined( 'ABSPATH' ) || exit;
+
+use KPromo\Core\Arr;
 use KPromo\Core\Blocks\BlockBase;
 use KPromo\Core\Registry;
 use KPromo\Core\Utils as CoreUtils;

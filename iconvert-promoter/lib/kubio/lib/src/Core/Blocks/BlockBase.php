@@ -8,7 +8,7 @@ use KPromo\Core\LodashBasic;
 use KPromo\Core\Registry;
 use KPromo\Core\StyleManager\BlockStyleRender;
 use KPromo\Core\StyleManager\StyleManager;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 use KPromo\Core\Utils;
 use WP_Block_Type_Registry;
 

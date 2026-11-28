@@ -1,7 +1,9 @@
 <?php
 
 namespace KPromo;
-use IlluminateAgnostic\Arr\Support\Arr;
+
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook names come from Utils::getStringWithNamespacePrefix(), which prefixes them with this plugin's own namespace ( KPromo ).
+use KPromo\Core\Arr;
 use KPromo\Core\Utils;
 
 
@@ -175,7 +177,7 @@ function kubio_get_template_part_id_by_slug( $slug ) {
 			'post_name__in'  => array( $slug ),
 			'posts_per_page' => 1,
 			'no_found_rows'  => true,
-			'tax_query'      => array(
+			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- a single template / template part lookup, one row, no_found_rows.
 				array(
 					'taxonomy' => 'wp_theme',
 					'field'    => 'name',
@@ -267,13 +269,9 @@ add_action(
         check_ajax_referer( 'iconvertpr_ajax_nonce' );
 
         $url     = sanitize_text_field( Arr::get( $_REQUEST, 'url', '' ) );
-        $message = sanitize_text_field( Arr::get( $_REQUEST, 'empty_message', __( 'No URL provided', 'kubio' ) ) );
-        $content = '';
-
-        $content = sprintf( '<iframe allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" src="%s"></iframe>', esc_url( $url ) );
+        $message = sanitize_text_field( Arr::get( $_REQUEST, 'empty_message', __( 'No URL provided', 'iconvert-promoter' ) ) );
 
         // create a fullscreen iframe with the url
-        ob_start();
         ?>
         <!DOCTYPE html>
         <html lang="en">
@@ -294,11 +292,10 @@ add_action(
             </style>
         </head>
         <body style="margin:0; padding:0; overflow:hidden;">
-        <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+        <?php printf( '<iframe allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" src="%s"></iframe>', esc_url( $url ) ); ?>
         </body>
         </html>
         <?php
-        $html = ob_get_clean();
-        die( $html );
+        exit;
     }
 );

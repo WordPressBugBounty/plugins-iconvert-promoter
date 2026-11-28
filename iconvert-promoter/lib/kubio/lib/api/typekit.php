@@ -1,6 +1,8 @@
 <?php
 namespace KPromo;
 
+defined( 'ABSPATH' ) || exit;
+
 
 
 function kubio_typekit_query( \WP_REST_Request $data ) {

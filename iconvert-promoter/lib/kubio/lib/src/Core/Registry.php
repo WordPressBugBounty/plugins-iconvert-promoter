@@ -2,8 +2,10 @@
 
 namespace KPromo\Core;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook names come from Utils::getStringWithNamespacePrefix(), which prefixes them with this plugin's own namespace ( KPromo ).
+
 use Exception;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 use KPromo\Core\Background\Background;
 use KPromo\Core\Blocks\BlockElement;
 use KPromo\Core\GlobalElements\Icon;

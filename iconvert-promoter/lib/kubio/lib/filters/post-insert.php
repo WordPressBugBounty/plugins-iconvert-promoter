@@ -1,6 +1,8 @@
 <?php
 
 namespace KPromo;
+
+defined( 'ABSPATH' ) || exit;
 use KPromo\Core\Importer;
 
 function kubio_rest_pre_insert_import_assets( $prepared_post ) {

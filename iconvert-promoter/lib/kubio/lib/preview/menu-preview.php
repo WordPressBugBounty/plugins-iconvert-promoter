@@ -2,7 +2,9 @@
 
 namespace KPromo;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+defined( 'ABSPATH' ) || exit;
+
+use KPromo\Core\Arr;
 use KPromo\Core\Utils;
 
 function kubio_preview_menu_item( $item, $initial_item, $menu_term_id = 0 ) {

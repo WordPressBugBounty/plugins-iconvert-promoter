@@ -35,8 +35,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 						</label>
 						<select class="form-control" name="templateID" required>
 							<option value="0"><?php esc_html_e( "Don't send any email", 'iconvert-promoter' ); ?>
-								<?php foreach ( iceb_get_templates() as $template ) : ?>
-									<option value="<?php echo esc_attr( $template->ID ); ?>"><?php echo esc_html( $template->post_title ); ?></option>
+								<?php foreach ( iceb_get_templates() as $iconvertpr_template ) : ?>
+									<option value="<?php echo esc_attr( $iconvertpr_template->ID ); ?>"><?php echo esc_html( $iconvertpr_template->post_title ); ?></option>
 								<?php endforeach; ?>
 						</select>
 					</div>

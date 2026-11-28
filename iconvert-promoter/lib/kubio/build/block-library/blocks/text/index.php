@@ -1,6 +1,8 @@
 <?php
 
 namespace KPromo\Blocks;
+
+defined( 'ABSPATH' ) || exit;
 use KPromo\Core\Blocks\BlockBase;
 use KPromo\Core\Registry;
 

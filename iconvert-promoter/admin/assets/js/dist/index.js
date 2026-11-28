@@ -2118,8 +2118,6 @@ const ICPromoTypesSettings = (() => {
     templateSettings,
     label
   ) => {
-    const image = encodeURIComponent(previewURL);
-
     templateSettings = $.extend({}, templateSettings);
 
     if (positionManuallyChanged) {
@@ -2152,7 +2150,6 @@ const ICPromoTypesSettings = (() => {
     });
 
     preview.searchParams.append("template_id", previewID);
-    preview.searchParams.append("image", image);
     preview.searchParams.append("promoType", settings.promoType);
 
     if (window.innerWidth > 1024) {

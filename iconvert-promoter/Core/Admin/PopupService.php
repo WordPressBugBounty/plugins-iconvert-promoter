@@ -5,7 +5,7 @@ namespace CSPromo\Core\Admin;
 use CSPromo\Core\PostTypes\PromoPopups;
 use CSPromo\Core\PostTypes\PromoPopupsSettings;
 use CSPromo\Core\Services\TemplatesService;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 
 use function wp_insert_post;
 

@@ -2,7 +2,11 @@
 
 namespace KPromo;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook names come from Utils::getStringWithNamespacePrefix(), which prefixes them with this plugin's own namespace ( KPromo ).
+
+defined( 'ABSPATH' ) || exit;
+
+use KPromo\Core\Arr;
 use KPromo\Core\LodashBasic;
 use KPromo\Core\Utils;
 
@@ -78,7 +82,8 @@ function kubio_url_import_cdn_files( $url ) {
 
 	if ( strpos( $url, 'wp-content/uploads' ) !== false ) {
 
-		if ( \_\startsWith( $url, site_url() ) ) {
+		$site_url = site_url();
+		if ( substr( $url, 0, strlen( $site_url ) ) === $site_url ) {
 			return $url;
 		}
 

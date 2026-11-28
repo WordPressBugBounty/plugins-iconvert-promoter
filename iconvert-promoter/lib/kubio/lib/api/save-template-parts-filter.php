@@ -1,6 +1,8 @@
 <?php
 namespace KPromo;
 
+defined( 'ABSPATH' ) || exit;
+
 
 use KPromo\Core\Utils;
 

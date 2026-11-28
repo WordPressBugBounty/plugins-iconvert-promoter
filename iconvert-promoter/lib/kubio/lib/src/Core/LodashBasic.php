@@ -2,9 +2,9 @@
 
 namespace KPromo\Core;
 
-use _;
-use IlluminateAgnostic\Arr\Support\Arr;
-use IlluminateAgnostic\Str\Support\Str;
+defined( 'ABSPATH' ) || exit;
+
+use KPromo\Core\Arr;
 use function array_map;
 use function array_merge;
 use function count;
@@ -30,6 +30,11 @@ function array_get_value( &$array, $parents = '', $default = null, $glue = '.' )
 	$ref = &$array;
 
 	foreach ( (array) $parents as $parent ) {
+		// A null key always meant '' ( a BlockElement without a name asks for array( null, $path ) ); PHP 8.5 deprecates it.
+		if ( null === $parent ) {
+			$parent = '';
+		}
+
 		if ( is_array( $ref ) && array_key_exists( $parent, $ref ) ) {
 			$ref = &$ref[ $parent ];
 			// walk inside object
@@ -55,7 +60,7 @@ function array_set_value( array &$array, $parents, $value, $glue = '.' ) {
 			$ref = array();
 		}
 
-		$ref = &$ref[ $parent ];
+		$ref = &$ref[ null === $parent ? '' : $parent ];
 	}
 
 	$ref = $value;
@@ -68,10 +73,11 @@ function array_unset_value( &$array, $parents, $glue = '.' ) {
 	}
 
 	if ( ! is_array( $parents ) ) {
-		$parents = explode( $glue, $parents );
+		$parents = explode( $glue, (string) $parents );
 	}
 
 	$key = array_shift( $parents );
+	$key = null === $key ? '' : $key;
 
 	if ( empty( $parents ) ) {
 		unset( $array[ $key ] );
@@ -112,16 +118,30 @@ class LodashBasic {
 		array_unset_value( $array, $parents );
 	}
 
+	/** Calls $iterateFn( $value, $key, $collection ) for each entry ( an object's public properties ), until it returns false. */
 	static function each( $collection, $iterateFn ) {
-		_\each( $collection, $iterateFn );
+		foreach ( is_object( $collection ) ? get_object_vars( $collection ) : $collection as $key => $value ) {
+			if ( false === $iterateFn( $value, $key, $collection ) ) {
+				break;
+			}
+		}
 	}
 
+	/** The values keyed by $iteratee: a property name, or a callable that gets the value. */
 	static function keyBy( $collection, $iteratee ) {
-		return _\keyBy( $collection, $iteratee );
-	}
+		$result = array();
 
-	static function map( $collection, $iteratee ) {
-		return _\map( $collection, $iteratee );
+		foreach ( null === $collection ? array() : $collection as $value ) {
+			if ( is_string( $iteratee ) ) {
+				$key = is_object( $value ) ? ( isset( $value->$iteratee ) ? $value->$iteratee : null ) : ( isset( $value[ $iteratee ] ) ? $value[ $iteratee ] : null );
+			} else {
+				$key = $iteratee( $value );
+			}
+
+			$result[ $key ] = $value;
+		}
+
+		return $result;
 	}
 
 	static function mapValues( $array, $mapper ) {
@@ -144,11 +164,12 @@ class LodashBasic {
 	}
 
 	static function find( $array, $closure ) {
-		return _\find( $array, $closure );
+		return Arr::first( $array, $closure );
 	}
 
+	/** The values $closure( $value, $key ) keeps, reindexed. */
 	static function filter( $array, $closure ) {
-		return _\filter( $array, $closure );
+		return array_values( Arr::where( $array, $closure ) );
 	}
 
 	static function compactWithExceptions( $array, $exceptions = array() ) {
@@ -185,8 +206,9 @@ class LodashBasic {
 		return array();
 	}
 
+	/** The truthy values, reindexed; null gives an empty array. */
 	static function compact( $array ) {
-		return _\compact( $array );
+		return array_values( array_filter( null === $array ? array() : $array ) );
 	}
 
 	static function mergeSkipSeqArray( ...$values ) {
@@ -249,8 +271,26 @@ class LodashBasic {
 		);
 	}
 
+	/**
+	 * Laravel's Str::kebab ( snake() with "-" ), copied from pragmarx/ia-str 7.3.1: a "-" before each capital, then
+	 * lowercase; a string that is all lowercase letters is returned as it is. Not WordPress' _wp_to_kebab_case(): that
+	 * one drops the leading dashes of CSS names ( --kubio-color-1, -ms-flex ) and splits digits ( h1 → h-1 ).
+	 */
 	static function kebabCase( $string ) {
-		return Str::kebab( strval( $string ) );
+		static $cache = array();
+
+		$value = strval( $string );
+		if ( isset( $cache[ $value ] ) ) {
+			return $cache[ $value ];
+		}
+
+		$kebab = $value;
+		if ( ! ctype_lower( $kebab ) ) {
+			$kebab = preg_replace( '/\s+/u', '', ucwords( $kebab ) );
+			$kebab = mb_strtolower( preg_replace( '/(.)(?=[A-Z])/u', '$1-', $kebab ), 'UTF-8' );
+		}
+
+		return $cache[ $value ] = $kebab;
 	}
 
 	/**
@@ -270,7 +310,7 @@ class LodashBasic {
 	 * </code>
 	 */
 	static function identity( $value ) {
-		return _\identity( $value );
+		return $value;
 	}
 
 	static function uniq( $values ) {

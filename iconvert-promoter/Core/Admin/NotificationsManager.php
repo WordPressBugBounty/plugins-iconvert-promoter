@@ -3,7 +3,7 @@
 namespace CSPromo\Core\Admin;
 
 use DateTime;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 use KPromo\Flags;
 
 class NotificationsManager {

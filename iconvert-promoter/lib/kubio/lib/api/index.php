@@ -2,6 +2,8 @@
 
 namespace KPromo;
 
+defined( 'ABSPATH' ) || exit;
+
 require_once __DIR__ . '/save-template-parts-filter.php';
 require_once __DIR__ . '/page-templates.php';
 require_once __DIR__ . '/entity.php';

@@ -1,12 +1,7 @@
 {
   "require": {
     "ext-mbstring": "*",
-    "ext-ctype": "*",
-    "pragmarx/ia-arr": "^7.3",
-    "lodash-php/lodash-php": "0.1.0",
-    "pragmarx/ia-str": "^7.3",
-    "wolfcast/browser-detection": "2.9.9",
-    "symfony/property-access": "5.4.45"
+    "ext-ctype": "*"
   },
   "autoload": {
     "psr-4": {

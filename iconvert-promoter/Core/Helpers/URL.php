@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! function_exists( 'iconvertpr_generate_page_url' ) ) {
 	function iconvertpr_generate_page_url( $route, $args = array(), $ns = false ) {
 		if ( $ns === false ) {

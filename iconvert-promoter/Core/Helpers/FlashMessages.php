@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Helper functions for the FlashMessages::class
  *
@@ -19,14 +21,14 @@ if ( ! function_exists( 'iconvertpr_flash_message_add' ) ) {
 	}
 }
 
-if ( ! function_exists( 'iconvert_flash_messages_show' ) ) {
+if ( ! function_exists( 'iconvertpr_flash_messages_show' ) ) {
 	/**
 	 * cs_flash_messages_show Helper function to display flash messages
 	 *
 	 * @param  mixed $echo
 	 * @return void
 	 */
-	function iconvert_flash_messages_show( $echo = true ) {
+	function iconvertpr_flash_messages_show( $echo = true ) {
 		$flashMessages = \CSPromo\Core\Admin\Actions\FlashMessages::getInstance();
 		$flashMessages->displayMessages( $echo );
 	}

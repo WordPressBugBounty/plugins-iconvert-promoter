@@ -5,7 +5,7 @@ namespace CSPromo\Core\Frontend\Actions\Ajax;
 use CSPromo\Core\Traits\HasAction;
 use CSPromo\Core\Services\StatsService;
 use CSPromo\Core\Traits\HasRateLimit;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 
 class AnalyticsAjaxActions {
 	use HasAction;

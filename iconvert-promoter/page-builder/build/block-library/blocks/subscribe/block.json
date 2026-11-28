@@ -1,4 +1,5 @@
 {
+	"apiVersion": 3,
 	"title": "Subscribe Form",
 	"name": "cspromo/subscribe",
 	"category": "kubio-basic",

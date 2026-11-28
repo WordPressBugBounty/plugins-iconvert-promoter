@@ -1,4 +1,5 @@
 {
+	"apiVersion": 3,
 	"name": "cspromo/promopopup",
 	"category": "kubio-basic",
 	"usesContext": [ "postId", "postType" ],
@@ -29,7 +30,7 @@
 			"type": "string"
 		},
 		"popup_id": {
-			"type": "string"
+			"type": [ "number", "string" ]
 		},
 		"effectPlay": {
 			"type": "string"

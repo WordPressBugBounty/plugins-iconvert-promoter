@@ -2,7 +2,9 @@
 
 namespace KPromo;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook names come from Utils::getStringWithNamespacePrefix(), which prefixes them with this plugin's own namespace ( KPromo ).
+
+use KPromo\Core\Arr;
 use KPromo\Core\Utils;
 use KPromo\Flags;
 use KPromo\Core\LodashBasic;
@@ -328,7 +330,7 @@ function kubio_edit_site_get_settings() {
 	// This filter is documented in wp-admin/includes/media.php.
 	// This filter is documented in wp-admin/includes/media.php.
 	$image_size_names      = apply_filters(
-		'image_size_names_choose',
+		'image_size_names_choose', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a core hook, fired on purpose.
 		array(
 			'thumbnail' => __( 'Thumbnail', 'iconvert-promoter' ),
 			'medium'    => __( 'Medium', 'iconvert-promoter' ),
@@ -407,7 +409,7 @@ function kubio_edit_site_get_settings() {
 	);
 
 	global $post;
-	$settings = apply_filters( 'block_editor_settings_all', $settings, $post );
+	$settings = apply_filters( 'block_editor_settings_all', $settings, $post ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a core hook, fired on purpose.
 	$settings = apply_filters( Utils::getStringWithNamespacePrefix( 'kubio/block_editor_settings' ), $settings, $post );
 
 	$settings['kubioThemeAssetsUrlBase'] = untrailingslashit( apply_filters( Utils::getStringWithNamespacePrefix( 'kubio/importer/kubio-url-placeholder-replacement' ), '' ) );
@@ -709,7 +711,7 @@ function kubio_edit_site_init() {
 	wp_add_inline_style( Utils::getPrefixedScriptName( 'editor' ), kubio_get_shapes_css() );
 
 	add_action( 'admin_footer', __NAMESPACE__ . '\\kubio_extend_block_editor_styles_html' );
-	do_action( 'enqueue_block_editor_assets' );
+	do_action( 'enqueue_block_editor_assets' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a core hook, fired on purpose.
 	do_action( Utils::getStringWithNamespacePrefix( 'kubio/editor/enqueue_assets' ) );
 
 	$editor_styles = function_exists( 'get_editor_stylesheets' ) ? get_editor_stylesheets() : null;
@@ -748,10 +750,7 @@ function kubio_edit_site_render_block_editor( $props = array() ) {
 	?>
 	<div id="kubio-editor" class="kubio <?php echo esc_attr( $editor_entry_point_class ); ?>">
 		<div class="kubio-loading-editor">
-			<?php
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped - This is a safe function that returns an iframe HTML element.
-			echo kubio_get_iframe_loader( array_merge( array( 'size' => '120px' ), $props ) );
-			?>
+			<?php kubio_the_iframe_loader( array_merge( array( 'size' => '120px' ), $props ) ); ?>
 		</div>
 	</div>
 	<?php

@@ -2,8 +2,11 @@
 
 namespace KPromo\Blocks;
 
+defined( 'ABSPATH' ) || exit;
+
+use CSPromo\Core\Helpers\Sanitizer;
 use CSPromo\Core\Services\TemplatesService;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 use KPromo\Core\Blocks\BlockContainerBase;
 use KPromo\Core\Registry;
 use KPromo\Core\Utils as CoreUtils;
@@ -28,12 +31,12 @@ class PromoPopupBlock extends BlockContainerBase {
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		if ( $is_preview && current_user_can( 'edit_posts' ) ) {
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$settings = isset( $_REQUEST['settings'] ) ? json_decode( stripslashes( $_REQUEST['settings'] ), true ) : null;
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, each value is checked by Sanitizer::promoSettings() below.
+			$settings = isset( $_REQUEST['settings'] ) ? json_decode( wp_unslash( $_REQUEST['settings'] ), true ) : null;
 
 			if ( $settings ) {
 				$attrs         = $block['attrs'];
-				$next_settings = Arr::only(
+				$next_settings = Sanitizer::promoSettings(
 					$settings,
 					array(
 						'position',
@@ -43,14 +46,6 @@ class PromoPopupBlock extends BlockContainerBase {
 						'animationDuration',
 					)
 				);
-
-				foreach ( $next_settings as $key => $value ) {
-					if ( is_array( $value ) ) {
-						$next_settings[ $key ] = array_map( 'sanitize_text_field', $value );
-					} else {
-						$next_settings[ $key ] = sanitize_text_field( $value );
-					}
-				}
 
 				if ( ! empty( $next_settings ) ) {
 

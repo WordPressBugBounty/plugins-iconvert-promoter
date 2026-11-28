@@ -1,5 +1,7 @@
 <?php
 namespace KPromo\Blocks;
+
+defined( 'ABSPATH' ) || exit;
 use CsPromoKubio\Utils as CSPromoUtils;
 use KPromo\Core\Utils;
 use KPromo\Core\Registry;

@@ -2,13 +2,13 @@
 
 namespace KPromo\Core\StyleManager;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook names come from Utils::getStringWithNamespacePrefix(), which prefixes them with this plugin's own namespace ( KPromo ).
+
 use KPromo\Config;
 use KPromo\Core\LodashBasic;
 use KPromo\Core\Utils as CoreUtils;
 use KPromo\Flags;
 
-use function _\concat;
-use function _\uniq;
 use function array_merge;
 use function count;
 use function is_array;
@@ -104,7 +104,7 @@ class ElementStyleRender {
 	private $name;
 
 	private function getOrderedKeys( $byMedias ) {
-		return uniq( concat( array( 'desktop' ), array_keys( $byMedias ) ) );
+		return LodashBasic::uniq( LodashBasic::concat( array( 'desktop' ), array_keys( $byMedias ) ) );
 	}
 
 	public function __construct( $name, $style ) {
@@ -199,7 +199,7 @@ class AncestorsStyleRender {
 	private $context         = array();
 
 	private function getOrderedAncestors( $ancestors ) {
-		return uniq( concat( array( 'default' ), array_keys( $ancestors ) ) );
+		return LodashBasic::uniq( LodashBasic::concat( array( 'default' ), array_keys( $ancestors ) ) );
 	}
 
 	public function __construct( $style, $context = array() ) {
@@ -773,10 +773,10 @@ class StyleRender {
 		$inherited_selectors = explode( ',', $inherited_selector_str );
 
 		foreach ( $inherited_selectors as $inherited_selector ) {
-			$inherited_selector = \_\trim( $inherited_selector );
+			$inherited_selector = trim( $inherited_selector, ' ' );
 
 			foreach ( $selectors as $selector ) {
-				$selector      = \_\trim( $selector );
+				$selector      = trim( $selector, ' ' );
 				$is_compounded = strpos( $selector, '&' ) !== false;
 
 				if ( $is_compounded ) {

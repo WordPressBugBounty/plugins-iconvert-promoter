@@ -64,7 +64,7 @@ class BackgroundSlideshow extends ElementBase {
 	}
 
 	function getSlideStyle( $slide, $index ) {
-		$url   = $slide['url'];
+		$url   = esc_url( (string) $slide['url'] );
 		$style = array(
 			'backgroundImage' => "url(\"$url\")",
 			'zIndex'          => $index,

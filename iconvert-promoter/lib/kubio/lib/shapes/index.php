@@ -1,6 +1,10 @@
 <?php
 namespace KPromo;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook names come from Utils::getStringWithNamespacePrefix(), which prefixes them with this plugin's own namespace ( KPromo ).
+
+defined( 'ABSPATH' ) || exit;
+
 use KPromo\Core\Utils;
 
 function kubio_get_shapes_css() {

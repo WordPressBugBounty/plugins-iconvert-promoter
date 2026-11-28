@@ -231,4 +231,12 @@
   z-index: 100;
 }
 
+/* Themes like Ipsum ( WP 7.2 ) make .wp-site-blocks a flex column at least a screen tall, which pushes the
+   skeleton below the popup; in the preview it only holds the popup. A popup's single page is the preview
+   ( preview-real.php ), the post type is public only there */
+body.single-cs-promo-popups .wp-site-blocks {
+  display: block;
+  min-height: 0;
+}
+
 /*# sourceMappingURL=/index.css.map */

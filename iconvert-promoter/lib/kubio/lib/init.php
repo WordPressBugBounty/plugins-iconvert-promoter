@@ -2,8 +2,10 @@
 
 namespace KPromo;
 
+defined( 'ABSPATH' ) || exit;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+
+use KPromo\Core\Arr;
 
 function kubio_enable_block_support() {
 	add_theme_support( 'block-templates' );

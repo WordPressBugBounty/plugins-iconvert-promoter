@@ -2,7 +2,9 @@
 
 namespace KPromo\Core;
 
-use IlluminateAgnostic\Arr\Support\Arr;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook names come from Utils::getStringWithNamespacePrefix(), which prefixes them with this plugin's own namespace ( KPromo ).
+
+use KPromo\Core\Arr;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RegexIterator;
@@ -99,7 +101,7 @@ class Importer {
 				'post_name__in'  => array( $slug ),
 				'posts_per_page' => 1,
 				'no_found_rows'  => true,
-				'tax_query'      => array(
+				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- a single template / template part lookup, one row, no_found_rows.
 					array(
 						'taxonomy' => 'wp_theme',
 						'field'    => 'name',
@@ -120,7 +122,7 @@ class Importer {
 				'name'           => $slug,
 				'no_found_rows'  => true,
 				'posts_per_page' => 1,
-				'tax_query'      => array(
+				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- a single template / template part lookup, one row, no_found_rows.
 					array(
 						'taxonomy' => 'wp_theme',
 						'field'    => 'slug',
@@ -517,7 +519,7 @@ class Importer {
 
 	public static function getImportByGuid( $guid ) {
 		global $wpdb;
-		$id = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE guid=%s", $guid ) );
+		$id = $wpdb->get_var( $wpdb->prepare( 'SELECT ID FROM %i WHERE guid=%s', $wpdb->posts, $guid ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- prepared lookup of an attachment by guid, no core API for it.
 
 		if ( $id ) {
 			$id = intval( $id );
@@ -532,6 +534,11 @@ class Importer {
 	}
 
 	public static function isValidURLORHasKubioPlaceholder( $value ) {
+		// Empty block attributes ( e.g. a video block's poster or internal URL ) arrive as null.
+		if ( ! is_string( $value ) || $value === '' ) {
+			return false;
+		}
+
 		return ( filter_var( $value, FILTER_VALIDATE_URL ) || strpos( $value, '{{{kubio_asset_base_url}}}' ) === 0 );
 	}
 

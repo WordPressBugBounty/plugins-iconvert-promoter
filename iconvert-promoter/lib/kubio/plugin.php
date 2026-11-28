@@ -23,7 +23,7 @@ define( __NAMESPACE__ . '\\KUBIO_LOGO_PATH', plugin_dir_path( __FILE__ ) . '/sta
 define( __NAMESPACE__ . '\\KUBIO_LOGO_SVG', file_get_contents( KUBIO_LOGO_PATH ) );
 
 if ( ! defined( __NAMESPACE__ . '\\KUBIO_MINIMUM_WP_VERSION' ) ) {
-	define( __NAMESPACE__ . '\\KUBIO_MINIMUM_WP_VERSION', '5.9' );
+	define( __NAMESPACE__ . '\\KUBIO_MINIMUM_WP_VERSION', '7.0' );
 }
 
 define( __NAMESPACE__ . '\\KUBIO_SLUG', preg_replace( '#/(.*)#', '', plugin_basename( __FILE__ ) ) );

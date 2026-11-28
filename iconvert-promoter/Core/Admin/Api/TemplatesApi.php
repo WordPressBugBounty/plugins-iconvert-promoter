@@ -13,7 +13,7 @@ class TemplatesApi extends BaseSyncApi {
 	 * @return array
 	 */
 	public function getTemplates( $promoType = false ) {
-		$apiPath = apply_filters( 'iconvert/api/templates/list', 'templates/list/' . $promoType, $promoType );
+		$apiPath = apply_filters( 'iconvertpr/api/templates/list', 'templates/list/' . $promoType, $promoType );
 
 		$apiUrl = $this->getApiUrl( $apiPath );
 

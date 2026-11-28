@@ -2,6 +2,8 @@
 
 namespace KPromo\Core\Layout;
 
+defined( 'ABSPATH' ) || exit;
+
 use KPromo\Config;
 use KPromo\Core\LodashBasic;
 use KPromo\Core\Styles\FlexAlign;

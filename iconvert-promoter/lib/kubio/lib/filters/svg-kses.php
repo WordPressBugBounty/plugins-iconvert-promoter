@@ -2,7 +2,34 @@
 
 namespace KPromo;
 
-function kubio_get_svg_kses_allowed_elements( $allowed_html = array() ) {
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Widens the kses element list so the SVG markup rendered through
+ * wp_kses_post() -- block icons, shape dividers -- survives sanitisation,
+ * since WordPress' own post list carries no SVG elements.
+ *
+ * WordPress runs this filter for every context it sanitises in, not just the
+ * one the widening was written for: comment content, user profile fields and
+ * any explicit element list passed to wp_kses() all pass through here too.
+ * Those must keep WordPress' own restrictive list, so everything except 'post'
+ * is returned untouched -- an anonymous commenter storing one of these
+ * elements, with its data-* attributes intact, is a stored XSS vector.
+ *
+ * The wider set is only needed where wp_kses_post() or
+ * wp_kses_allowed_html( 'post' ) is called, which is the 'post' context.
+ *
+ * Ported from Kubio 2.9.3 ( 1d7453378a ).
+ *
+ * @param array  $allowed_html Elements, and the attributes allowed on them.
+ * @param string $context      Context the sanitisation is running in.
+ * @return array
+ */
+function kubio_get_svg_kses_allowed_elements( $allowed_html = array(), $context = '' ) {
+
+	if ( 'post' !== $context ) {
+		return $allowed_html;
+	}
 
 	$svg_elements = array(
 		'svg'     =>
@@ -79,4 +106,4 @@ function kubio_get_svg_kses_allowed_elements( $allowed_html = array() ) {
 	return $allowed_html;
 }
 
-add_filter( 'wp_kses_allowed_html', __NAMESPACE__ . '\\kubio_get_svg_kses_allowed_elements' );
+add_filter( 'wp_kses_allowed_html', __NAMESPACE__ . '\\kubio_get_svg_kses_allowed_elements', 10, 2 );

@@ -1,7 +1,11 @@
 <?php
 namespace KPromo;
+
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook names come from Utils::getStringWithNamespacePrefix(), which prefixes them with this plugin's own namespace ( KPromo ).
+
+defined( 'ABSPATH' ) || exit;
 use KPromo\Core\Utils;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 
 add_action(
 	'template_redirect',

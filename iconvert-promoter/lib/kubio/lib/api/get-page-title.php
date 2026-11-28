@@ -1,7 +1,9 @@
 <?php
 namespace KPromo;
+
+defined( 'ABSPATH' ) || exit;
 use KPromo\Core\Utils;
-use IlluminateAgnostic\Arr\Support\Arr;
+use KPromo\Core\Arr;
 
 add_action(
 	'template_redirect',
@@ -113,7 +115,7 @@ add_action(
 				global $post;
 				if ( $post ) {
 					// apply core filter
-					$title = apply_filters( 'single_post_title', $post->post_title, $post );
+					$title = apply_filters( 'single_post_title', $post->post_title, $post ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a core hook, fired on purpose.
 				}
 				$title_type = 'singlePost';
 			} else {

@@ -15,7 +15,7 @@ class PopupsListGenerator {
 			'posts_per_page'      => -1,
 			'orderby'             => 'menu_order',
 			'order'               => 'ASC',
-			'meta_query'          => array(
+			'meta_query'          => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- the plugin's own post type, a handful of rows.
 				array(
 					'key'     => 'active',
 					'value'   => '1',
@@ -40,7 +40,7 @@ class PopupsListGenerator {
 				'orderby'             => 'menu_order',
 				'order'               => 'ASC',
 				'post__in'            => $with_inline,
-				'meta_query'          => array(
+				'meta_query'          => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- the plugin's own post type, a handful of rows.
 					array(
 						'key'     => 'active',
 						'value'   => '1',

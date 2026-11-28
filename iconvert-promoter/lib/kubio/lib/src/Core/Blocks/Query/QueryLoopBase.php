@@ -119,8 +119,8 @@ class QueryLoopBase extends BlockContainerBase {
 				'postType'     => 'post',
 				'sticky'       => false,
 				'post__in'     => array(),
-				'post__not_in' => array(),
-				'exclude'      => array(),
+				'post__not_in' => array(), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- the query block passes the exclusions the user set.
+				'exclude'      => array(), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- the query block passes the exclusions the user set.
 				'categoryIds'  => array(),
 				'perPage'      => get_option( 'posts_per_page' ),
 				'offset'       => 0,

@@ -24,11 +24,20 @@ class EditorAssets {
 	}
 
 	public function onUpdateKubioScripts( $scripts ) {
+		// The frontend scripts ( kubio-scripts, its -dep-* vendor scripts, kubio-frontend ) never use wp.hooks; the
+		// filters package needs wp-blocks, which would load React and the block editor stack on every page.
+		$frontendScripts = KubioUtils::getPrefixedScriptName( 'scripts' );
+		$frontendHandle  = KubioUtils::getPrefixedScriptName( 'frontend' );
+
 		foreach ( $scripts as $key => $style ) {
 			$handle     = $style[0];
 			$dependency = $style[2];
 
-			//add the filters package as a dependency for all the kubio packages. So you can use filters to replace data in kubio
+			if ( $handle === $frontendHandle || strpos( $handle, $frontendScripts ) === 0 ) {
+				continue;
+			}
+
+			//add the filters package as a dependency for the kubio editor packages. So you can use filters to replace data in kubio
 			$kubioChildFilterScript = Utils::getPrefixedScriptName( 'filters' );
 			$isKubioScript          = strpos( $handle, 'kubio' ) !== false;
 			if ( $isKubioScript && is_array( $dependency ) && ! in_array( $kubioChildFilterScript, $dependency ) ) {

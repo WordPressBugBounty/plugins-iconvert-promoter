@@ -12,11 +12,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <div class="promo-page-list-search-campaign">
+	<?php
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a GET search filter, read only.
+	$iconvertpr_search_campaign = isset( $_GET['search-campaign'] ) ? sanitize_text_field( wp_unslash( $_GET['search-campaign'] ) ) : '';
+	?>
 	<form action="<?php echo esc_url( iconvertpr_generate_page_url( 'promos.list', array(), ICONVERTPR_PAGE_ID ) ); ?>">
 		<input type="hidden" name="page" value="<?php echo esc_attr( ICONVERTPR_PAGE_ID ); ?>" />
 		<input type="hidden" name="route" value="promos.list" />
 		<label>
-			<input type="text" name="search-campaign" value="<?php echo esc_attr( isset( $_GET['search-campaign'] ) ? wp_unslash( $_GET['search-campaign'] ) : '' ); ?>" id="cs-search-campaign" placeholder="<?php esc_attr_e( 'Search campaign…', 'iconvert-promoter' ); ?>">
+			<input type="text" name="search-campaign" value="<?php echo esc_attr( $iconvertpr_search_campaign ); ?>" id="cs-search-campaign" placeholder="<?php esc_attr_e( 'Search campaign…', 'iconvert-promoter' ); ?>">
 			<button type="submit" class="dashicons dashicons-search"></button>
 		</label>
 	</form>

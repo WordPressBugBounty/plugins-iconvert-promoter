@@ -2,6 +2,8 @@
 
 namespace KPromo\Blocks;
 
+defined( 'ABSPATH' ) || exit;
+
 use KPromo\Core\Blocks\BlockBase;
 use KPromo\Core\LodashBasic;
 use KPromo\Core\Registry;
@@ -43,6 +45,7 @@ class VideoBlock extends BlockBase {
 
 		$frontendAttributes = $this->getFrontendScriptAttributes();
 		$blockPrefix        = Utils::getKubioBlockPrefix();
+		$posterUrl          = $this->getEscapedUrl( $this->getAttribute( 'posterImage.url' ) );
 		return array(
 			self::VIDEO  => array(
 				'innerHTML' => $shortcodeContent,
@@ -57,12 +60,18 @@ class VideoBlock extends BlockBase {
 			self::POSTER => array_merge(
 				array(
 					'style' => array(
-						'background-image' => "url({$this->getAttribute( 'posterImage.url' )})",
+						'background-image' => "url($posterUrl)",
 					),
 				),
 				$frontendAttributes
 			),
 		);
+	}
+
+	// The scheme check lives in Utils so every href and src validates schemes the same way. Relative URLs are
+	// refused here ( ported from Kubio 2.9.3, 1d7453378a ).
+	public function getEscapedUrl( $url ) {
+		return Utils::escapeUrl( $url, false );
 	}
 
 	public function getVideoParameters() {
@@ -138,7 +147,8 @@ class VideoBlock extends BlockBase {
 		if ( ! $url ) {
 			return $url;
 		}
-		$youtubeRegex = '/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/ ]{11})/i';
+		// youtube-nocookie.com too: an embed URL pasted from YouTube's "Enable privacy-enhanced mode"
+		$youtubeRegex = '/(?:youtube(?:-nocookie)?\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/ ]{11})/i';
 		preg_match( $youtubeRegex, $url, $urlMatch );
 		if ( count( $urlMatch ) === 0 ) {
 			return $url;
@@ -163,7 +173,8 @@ class VideoBlock extends BlockBase {
 			$queryString[] = sprintf( 'playlist=%s', $playList );
 		}
 
-		if ( LodashBasic::get( $playerOptions, 'privacyMode' ) ) {
+		// a pasted privacy-enhanced ( youtube-nocookie.com ) URL stays privacy-enhanced
+		if ( LodashBasic::get( $playerOptions, 'privacyMode' ) || false !== stripos( $youtubeUrl, 'youtube-nocookie.com' ) ) {
 			$url = str_replace( 'youtube', 'youtube-nocookie', $url );
 		}
 
@@ -336,19 +347,25 @@ class VideoBlock extends BlockBase {
 	}
 
 	function doVideo( $url, $attributes ) {
-		$poster_url = $this->getAttribute( 'posterImage.url' );
+		$poster_url = $this->getEscapedUrl( $this->getAttribute( 'posterImage.url' ) );
 
-		if ( $poster_url ) {
-			$attributes .= ' poster="' . esc_url( $poster_url ) . '"';
-		}
+		// $attributes is a space separated list of the boolean video attributes ( getInternalUrlAttributes ), so
+		// only those names are kept; the poster is printed once, below.
+		$attributes = implode(
+			' ',
+			array_intersect(
+				preg_split( '/\s+/', (string) $attributes, -1, PREG_SPLIT_NO_EMPTY ),
+				array( 'autoplay', 'muted', 'loop', 'controls' )
+			)
+		);
 
 		return sprintf(
 			'<video class="h-video-main" playsinline poster="%s" %s>' .
 			' <source src="%s" type="video/mp4" />' .
 			'</video>',
-			$poster_url,
+			esc_attr( $poster_url ),
 			$attributes,
-			$url
+			esc_url( $url )
 		);
 	}
 }

@@ -16,7 +16,7 @@ class BackgroundImage extends ElementBase {
 	function wrapperComputedStyle() {
 
 		if ( $this->useParallaxScript() ) {
-			$url                      = $this->get( '0.source.url' );
+			$url                      = esc_url( (string) $this->get( '0.source.url' ) );
 			$style['backgroundImage'] = "url(\"$url\")";
 		} else {
 			$image   = $this->getMergedValue();
@@ -25,9 +25,11 @@ class BackgroundImage extends ElementBase {
 			$bgImage = new BackgroundImageProp( $image, $bg->config( 'default' ) );
 			$style   = $bgImage->toStyle();
 		}
-		if ( $this->useFeaturedImage() ) {
-			$url                      = get_the_post_thumbnail_url( null, 'full' );
-			$style['backgroundImage'] = "url(\"$url\")";
+		// the featured image when the post has one ( "if available" ), the chosen image otherwise
+		$featured_url = $this->useFeaturedImage() ? get_the_post_thumbnail_url( null, 'full' ) : false;
+		if ( $featured_url ) {
+			$featured_url             = esc_url( $featured_url );
+			$style['backgroundImage'] = "url(\"$featured_url\")";
 		}
 
 		return $style;

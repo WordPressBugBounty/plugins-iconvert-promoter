@@ -28,7 +28,7 @@ trait HasAction {
 	 * @param  string $status
 	 * @return void
 	 */
-	public function nonceInvalidMessage( string $message = null, $status = 'error' ) {
+	public function nonceInvalidMessage( ?string $message = null, $status = 'error' ) {
 		if ( $message != null ) {
 			iconvertpr_flash_message_add( $message, $status );
 		} else {
@@ -42,7 +42,7 @@ trait HasAction {
 	 * @param  string $url
 	 * @return void
 	 */
-	public function redirectToSettingsPage( string $url = null, $args = array(), $ns = false ) {
+	public function redirectToSettingsPage( ?string $url = null, $args = array(), $ns = false ) {
 		if ( $url !== null ) {
 			wp_safe_redirect( iconvertpr_generate_page_url( $url, $args, $ns ) );
 		} else {

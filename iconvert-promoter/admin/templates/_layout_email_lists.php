@@ -34,9 +34,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 								<div class="ic-ls-lists-content">
 									<?php if ( $emailLists ) : ?>
 										<ul>
-											<?php foreach ( $emailLists as $emailList ) : ?>
+											<?php foreach ( $emailLists as $iconvertpr_emailList ) : ?>
 												<li>
-													<a href="<?php echo esc_url( iconvertpr_generate_page_url( 'subscribers.lists.emails', array( 'post_id' => $emailList->id ), ICONVERTPR_PAGE_SUBSCRIBERS ) ); ?>" class="js-disable-middle-click ic-promo-button w-100 text-left <?php echo ( $listID == $emailList->id ) ? ' ic-promo-button-primary active' : 'ic-promo-button-secondary '; ?>"><?php echo esc_html( wp_unslash( $emailList->name ) ); ?> <span>(<?php echo esc_html( $emailList->subscribers ); ?>)</span></a>
+													<a href="<?php echo esc_url( iconvertpr_generate_page_url( 'subscribers.lists.emails', array( 'post_id' => $iconvertpr_emailList->id ), ICONVERTPR_PAGE_SUBSCRIBERS ) ); ?>" class="js-disable-middle-click ic-promo-button w-100 text-left <?php echo ( $listID == $iconvertpr_emailList->id ) ? ' ic-promo-button-primary active' : 'ic-promo-button-secondary '; ?>"><?php echo esc_html( wp_unslash( $iconvertpr_emailList->name ) ); ?> <span>(<?php echo esc_html( $iconvertpr_emailList->subscribers ); ?>)</span></a>
 												</li>
 											<?php endforeach; ?>
 										</ul>
@@ -62,7 +62,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 									<div class="ic-description"><?php echo esc_html( wp_unslash( $list->description ) ); ?></div>
 								</div>
 								<?php
-									$list_dld_url = add_query_arg(
+									$iconvertpr_list_dld_url = add_query_arg(
 										array(
 											'_wpnonce' => wp_create_nonce( 'iconvertpr_download_email_list' ),
 											'action'   => 'iconvertpr_download_email_list',
@@ -72,7 +72,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 									);
 								?>
 								<div class="col col-12 col-xl-6 ic-actions">
-									<a class="ic-promo-button ic-promo-button-link ic-promo-button-sm" href="<?php echo esc_url( $list_dld_url ); ?>" class="js-disable-middle-click">
+									<a class="ic-promo-button ic-promo-button-link ic-promo-button-sm" href="<?php echo esc_url( $iconvertpr_list_dld_url ); ?>" class="js-disable-middle-click">
 										<?php esc_html_e( 'Download list', 'iconvert-promoter' ); ?></a>
 									<a href="#" data-placement="left" data-pro='required' class="ic-promo-button ic-promo-button-primary ic-promo-button-sm"><?php esc_html_e( 'Sync list', 'iconvert-promoter' ); ?></a>
 									<?php if ( $list->listtype != 1 ) : ?>
@@ -129,5 +129,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 </template>
 
 <div class="hidden" id="ic-flash-messages">
-	<?php iconvert_flash_messages_show(); ?>
+	<?php iconvertpr_flash_messages_show(); ?>
 </div>

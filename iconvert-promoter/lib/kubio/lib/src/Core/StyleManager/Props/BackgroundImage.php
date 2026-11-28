@@ -83,7 +83,7 @@ class BackgroundImageSource extends Property {
 	public function getBackgroundImage( $source ) {
 		switch ( $source->type ) {
 			case 'image':
-				return 'url("' . $source->url . '")';
+				return 'url("' . esc_url_raw( (string) $source->url ) . '")';
 			case 'gradient':
 				return $source->gradient;
 		}
@@ -118,14 +118,14 @@ class FeaturedImageBackgroundImageSource extends Property {
 		if ( ! empty( $featured_image ) ) {
 			switch ( $source->type ) {
 				case 'image':
-					return 'url("' . $featured_image . '")';
+					return 'url("' . esc_url_raw( $featured_image ) . '")';
 			}
 		}
 
 		// otherwise, we keep returning the default image.
 		switch ( $source->type ) {
 			case 'image':
-				return 'url("' . $source->url . '")';
+				return 'url("' . esc_url_raw( (string) $source->url ) . '")';
 		}
 	}
 }

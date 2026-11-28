@@ -19,7 +19,7 @@ if(function_exists('materialis_gutenberg_keep_comment_before')){
 	remove_filter( 'the_content', 'materialis_gutenberg_keep_comment_before', 5);
 	remove_filter( 'the_content', 'materialis_gutenberg_keep_comment_after', 6);
 }
-$template_html = get_the_block_template_html();
+$iconvertpr_template_html = get_the_block_template_html();
 
 if(function_exists('materialis_gutenberg_keep_comment_before')) {
 	add_filter( 'the_content', 'materialis_gutenberg_keep_comment_before', 5 );
@@ -53,7 +53,7 @@ if(function_exists('materialis_gutenberg_keep_comment_before')) {
             </div>
             <br> <br>
             <div class="ssc-card ssc-wrapper ssc-card-no-padding">
-                <?php echo $template_html; // phpcs:ignore WordPress.Security.EscapeOutput
+                <?php echo $iconvertpr_template_html; // phpcs:ignore WordPress.Security.EscapeOutput
                 ?>
             </div>
             <br> <br>

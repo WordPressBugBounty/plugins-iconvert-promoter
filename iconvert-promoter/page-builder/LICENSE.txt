@@ -770,9 +770,6 @@ The exceptions to this license are as follows:
 *   react-select
     Licensed under the MIT license (https://opensource.org/licenses/MIT)
 
-*   react-sortable-hoc
-    Licensed under the MIT license (https://opensource.org/licenses/MIT)
-
 *   react-use-gesture
     Licensed under the MIT license (https://opensource.org/licenses/MIT)
 
